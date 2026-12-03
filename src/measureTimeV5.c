@@ -1,16 +1,16 @@
 /*
  * measureTimeV5.c
  * 
- * “dqƒ^[ƒQƒbƒg
- * ‘ª’è‚Æ•\¦
+ * é›»å­ã‚¿ãƒ¼ã‚²ãƒƒãƒˆ
+ * æ¸¬å®šã¨è¡¨ç¤º
  * 
  *  2022.04.16 measure.c
  * V2_edition
- *  2022.05.11  1-3”Ô–Ú‚É“ü—Í‚µ‚½ƒZƒ“ƒT‚©‚çŒvZ‚·‚é
+ *  2022.05.11  1-3ç•ªç›®ã«å…¥åŠ›ã—ãŸã‚»ãƒ³ã‚µã‹ã‚‰è¨ˆç®—ã™ã‚‹
  * V3_edition
- *  2023.01.20  wifi’Ç‰Á
+ *  2023.01.20  wifiè¿½åŠ 
  * V5_edition
- *  2024.01.5   ƒZƒ“ƒT5ŒÂ
+ *  2024.01.5   ã‚»ãƒ³ã‚µ5å€‹
  *  
  */
 
@@ -18,21 +18,21 @@
 #include "measureTimeV5.h"
 
 //DEBUG
-#define COMP_DELAY_TIME_OFF_no //ŒvZ‚ÌŒŸZ’†‚ÍƒRƒ“ƒpƒŒ[ƒ^ƒfƒBƒŒƒCƒ^ƒCƒ€‚Ì‡Z‚Í–³‚µ
+#define COMP_DELAY_TIME_OFF_no //è¨ˆç®—ã®æ¤œç®—ä¸­ã¯ã‚³ãƒ³ãƒ‘ãƒ¬ãƒ¼ã‚¿ãƒ‡ã‚£ãƒ¬ã‚¤ã‚¿ã‚¤ãƒ ã®åˆç®—ã¯ç„¡ã—
 //DEBUG (global)
-//#define DEBUG_MEAS_no       //ƒfƒoƒbƒOprintf•\¦(ƒGƒ‰[Œn)   
+//#define DEBUG_MEAS_no       //ãƒ‡ãƒãƒƒã‚°printfè¡¨ç¤º(ã‚¨ãƒ©ãƒ¼ç³»)   
 
 
 //GLOBAL
-const float   delay_a = (5.0 / 300);        //ƒRƒ“ƒpƒŒ[ƒ^ƒIƒ“‚Ì’x‚êŠÔ‚ÌŒvZŒW” usec / mm
+const float   delay_a = (5.0 / 300);        //ã‚³ãƒ³ãƒ‘ãƒ¬ãƒ¼ã‚¿ã‚ªãƒ³ã®é…ã‚Œæ™‚é–“ã®è¨ˆç®—ä¿‚æ•° usec / mm
 const float   delay_b = 10;                 //usec
 sensor_data_t   sensor5Measure[NUM_SENSOR]= 
 {
-    {SENSOR1, 0xff, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},  //¶‰º
-    {SENSOR2, 0xff, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},  //‰E‰º
-    {SENSOR3, 0xff, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},  //¶ã
-    {SENSOR4, 0xff, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},  //‰Eã
-    {SENSOR5, 0xff, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},  //‰E’†
+    {SENSOR1, 0xff, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},  //å·¦ä¸‹
+    {SENSOR2, 0xff, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},  //å³ä¸‹
+    {SENSOR3, 0xff, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},  //å·¦ä¸Š
+    {SENSOR4, 0xff, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},  //å³ä¸Š
+    {SENSOR5, 0xff, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},  //å³ä¸­
 };
 
 
@@ -49,14 +49,14 @@ typedef enum
 
 void measureInit(void)
 {
-    //‰Šúİ’è
-    float       center_offset_x = 0.0;     //LCDƒZƒ“ƒ^[‚ÆƒZƒ“ƒT[”z’u‚ÌƒYƒŒ
+    //åˆæœŸè¨­å®š
+    float       center_offset_x = 0.0;     //LCDã‚»ãƒ³ã‚¿ãƒ¼ã¨ã‚»ãƒ³ã‚µãƒ¼é…ç½®ã®ã‚ºãƒ¬
     float       center_offset_y = 0.0;
     
     correctSensorOffset(center_offset_x, center_offset_y);
     //log_title();  ////////////////////////////////////////////////////////////////////////
     
-    //ƒ^[ƒQƒbƒgLCDƒNƒŠƒAƒRƒ}ƒ“ƒh‘—M
+    //ã‚¿ãƒ¼ã‚²ãƒƒãƒˆLCDã‚¯ãƒªã‚¢ã‚³ãƒãƒ³ãƒ‰é€ä¿¡
     ESP32slave_ClearCommand();
     
 }
@@ -64,8 +64,8 @@ void measureInit(void)
 
 void    correctSensorOffset(float center_dx, float center_dy)
 {
-    //ƒ}ƒg”Â‚ÌƒZƒ“ƒ^[ƒ‰ƒCƒ“‚ÆƒZƒ“ƒT[ˆÊ’u‚ÌƒYƒŒ‚ğ•â³
-    //ƒZƒ“ƒT[‚Ì•¨—ˆÊ’u‚ÌƒYƒŒ•â³
+    //ãƒãƒˆæ¿ã®ã‚»ãƒ³ã‚¿ãƒ¼ãƒ©ã‚¤ãƒ³ã¨ã‚»ãƒ³ã‚µãƒ¼ä½ç½®ã®ã‚ºãƒ¬ã‚’è£œæ­£
+    //ã‚»ãƒ³ã‚µãƒ¼ã®ç‰©ç†ä½ç½®ã®ã‚ºãƒ¬è£œæ­£
     float   sensor1_offset_x = 0;
     float   sensor1_offset_y = 0;
 
@@ -78,17 +78,17 @@ void    correctSensorOffset(float center_dx, float center_dy)
     float   sensor4_offset_x = 0;
     float   sensor4_offset_y = 0;
     
-    float   sensor5_offset_x = 0;//‚±‚±‚ğ‚¢‚¶‚é‚Æˆê’¼ü‚É‚È‚ç‚È‚¢‚Ì‚ÅŒvZ®‚ªOŠp–@‚Ì‚Ü‚Ü‚É‚È‚éB
+    float   sensor5_offset_x = 0;//ã“ã“ã‚’ã„ã˜ã‚‹ã¨ä¸€ç›´ç·šã«ãªã‚‰ãªã„ã®ã§è¨ˆç®—å¼ãŒä¸‰è§’æ³•ã®ã¾ã¾ã«ãªã‚‹ã€‚
     float   sensor5_offset_y = 0;
     
-    float   sensor_offset_z = 0;    //zˆÊ’u‚Í“¯ˆê•½–Êó‚Æ‚µ‚ÄŒvZ®‚ğì‚Á‚Ä‚¢‚é‚Ì‚ÅAƒZƒ“ƒT[‚²‚Æ‚Ìİ’è‚Í•s‰ÂB
+    float   sensor_offset_z = 0;    //zä½ç½®ã¯åŒä¸€å¹³é¢çŠ¶ã¨ã—ã¦è¨ˆç®—å¼ã‚’ä½œã£ã¦ã„ã‚‹ã®ã§ã€ã‚»ãƒ³ã‚µãƒ¼ã”ã¨ã®è¨­å®šã¯ä¸å¯ã€‚
 
     //x
     sensor5Measure[0].sensor_x_mm = -SENSOR_HORIZONTAL_SPACING + sensor1_offset_x + center_dx;
     sensor5Measure[1].sensor_x_mm =  SENSOR_HORIZONTAL_SPACING + sensor2_offset_x + center_dx;
     sensor5Measure[2].sensor_x_mm = -SENSOR_HORIZONTAL_SPACING + sensor3_offset_x + center_dx;
     sensor5Measure[3].sensor_x_mm =  SENSOR_HORIZONTAL_SPACING + sensor4_offset_x + center_dx;
-    sensor5Measure[4].sensor_x_mm =  SENSOR_HORIZONTAL_SPACING + sensor5_offset_x + center_dx;  //OŠp”z’u‚Ìe‚ğƒ[ƒ‚É‚µ‚È‚¢‚½‚ß‚É‚Í‚±‚±‚É+0.1‚·‚éBŒvZŒ‹‰Ê‚Í‚Í­‚µ•Ï‚í‚éB
+    sensor5Measure[4].sensor_x_mm =  SENSOR_HORIZONTAL_SPACING + sensor5_offset_x + center_dx;  //ä¸‰è§’é…ç½®ã®æ™‚eã‚’ã‚¼ãƒ­ã«ã—ãªã„ãŸã‚ã«ã¯ã“ã“ã«+0.1ã™ã‚‹ã€‚è¨ˆç®—çµæœã¯ã¯å°‘ã—å¤‰ã‚ã‚‹ã€‚
     //y        
     sensor5Measure[0].sensor_y_mm = -SENSOR_VERTICAL_SPACING + sensor1_offset_y + center_dy;
     sensor5Measure[1].sensor_y_mm = -SENSOR_VERTICAL_SPACING + sensor2_offset_y + center_dy;
@@ -108,26 +108,26 @@ void    correctSensorOffset(float center_dx, float center_dy)
 
 uint8_t measureMain(uint16_t shotCnt)
 {
-    //‘ª’èƒƒCƒ“`ŒvZ
-    //shotCnt:ƒVƒ‡ƒbƒg”Ô†
+    //æ¸¬å®šãƒ¡ã‚¤ãƒ³ï½è¨ˆç®—
+    //shotCnt:ã‚·ãƒ§ãƒƒãƒˆç•ªå·
     meas_stat_sor_t     measStat = MEASURE_STATUS_OK;
     calc_stat_sor_t     calcStat = CALC_STATUS_OK;
     
-    //‘ª’èƒf[ƒ^‡‚ğŠm”FC³
+    //æ¸¬å®šãƒ‡ãƒ¼ã‚¿é †ã‚’ç¢ºèªä¿®æ­£
     checkInputOrder();
-    //‘ª’èƒf[ƒ^‚ğŒvZA‘ã“ü
+    //æ¸¬å®šãƒ‡ãƒ¼ã‚¿ã‚’è¨ˆç®—ã€ä»£å…¥
     if (assignMeasureData() < 3)
     {
-        //‘ª’è”‚ª‘«‚è‚È‚¢(ŒvZ‚É‚Í3ŒÂˆÈã‚Ìƒf[ƒ^‚ª•K—v)
+        //æ¸¬å®šæ•°ãŒè¶³ã‚Šãªã„æ™‚(è¨ˆç®—ã«ã¯3å€‹ä»¥ä¸Šã®ãƒ‡ãƒ¼ã‚¿ãŒå¿…è¦)
         calcStat = CALC_STATUS_NOT_ENOUGH;
         resultError999(NUM_CAL, calcStat);
         
         measStat = MEASURE_STATUS_NOT_ENOUGH;
         ledLightOn(LED_ERROR);
-        //uint8_t mes[] = "calc err: num of data not enough";  //40•¶š
+        //uint8_t mes[] = "calc err: num of data not enough";  //40æ–‡å­—
         //ESP32slave_SendMessage(mes);
         
-        //ƒGƒ‰[‚Ì”’l‚ğƒZƒbƒg‚·‚é
+        //ã‚¨ãƒ©ãƒ¼æ™‚ã®æ•°å€¤ã‚’ã‚»ãƒƒãƒˆã™ã‚‹
         calcResult.impact_pos_x_mm  = 999.99;
         calcResult.impact_pos_y_mm  = 999.99;
         calcResult.radius0_mm       = 999.99;
@@ -136,18 +136,18 @@ uint8_t measureMain(uint16_t shotCnt)
         return measStat;
     }
 
-    //À•W‚ÌŒvZ
+    //åº§æ¨™ã®è¨ˆç®—
     calcStat = computeEpicenter();
     //printf("calc status:%d", ans);    
     
     if (CALC_STATUS_OK == calcStat)
     {       
-        //‘ª’èOK
+        //æ¸¬å®šOK
         ledLightOn(LED_BLUE);
     }
     else
     {
-        //ƒGƒ‰[‚Ì
+        //ã‚¨ãƒ©ãƒ¼ã®æ™‚
         measStat = MEASURE_STATUS_ERROR;
         ledLightOn(LED_CAUTION);
     }
@@ -159,12 +159,12 @@ uint8_t measureMain(uint16_t shotCnt)
 //
 uint8_t checkInputOrder(void)
 {
-    //“ü—Í‡˜‚ÌÄŠm”FC³
-    //“ü—ÍŠÔ‚ª‹ß‚¢ê‡‚ÉŠ„ˆ—‡‚ª“ü‚ê‘Ö‚í‚é‚±‚Æ‚ª‚ ‚é...•¡”‚Ì•Û—¯Š„‚ª‚ ‚éê‡Aˆ—‡‚ÍIRQ#‡‚É‚È‚é‚½‚ß
+    //å…¥åŠ›é †åºã®å†ç¢ºèªä¿®æ­£
+    //å…¥åŠ›æ™‚é–“ãŒè¿‘ã„å ´åˆã«å‰²è¾¼å‡¦ç†é †ãŒå…¥ã‚Œæ›¿ã‚ã‚‹ã“ã¨ãŒã‚ã‚‹...è¤‡æ•°ã®ä¿ç•™å‰²è¾¼ãŒã‚ã‚‹å ´åˆã€å‡¦ç†é †ã¯IRQ#é †ã«ãªã‚‹ãŸã‚
     input_order_stat_sor_t status = INPUT_ORDER_STATUS_OK;
     uint8_t     i;
     uint8_t     sensor_number;             
-    uint8_t     input_order[NUM_SENSOR];      //“ü—Í‡ŒvZŒ‹‰Ê
+    uint8_t     input_order[NUM_SENSOR];      //å…¥åŠ›é †è¨ˆç®—çµæœ
     
     for (sensor_number = 0; sensor_number < NUM_SENSOR; sensor_number++)
     {
@@ -174,15 +174,15 @@ uint8_t checkInputOrder(void)
         {
             if (sensor5Measure[sensor_number].timer_cnt > sensor5Measure[i].timer_cnt)
             {
-                //©•ª‚Ì’l‚æ‚è¬‚³‚¢’l‚ª‚ ‚Á‚½ƒJƒEƒ“ƒg‚·‚é
+                //è‡ªåˆ†ã®å€¤ã‚ˆã‚Šå°ã•ã„å€¤ãŒã‚ã£ãŸæ™‚ã‚«ã‚¦ãƒ³ãƒˆã™ã‚‹
                 input_order[sensor_number]++;
-                //“¯‚¶’l‚ª‚ ‚Á‚½‚Í“¯’…‚ª‚Å‚«‚Ä‚µ‚Ü‚¤......–¢ˆ—////////////////////
+                //åŒã˜å€¤ãŒã‚ã£ãŸæ™‚ã¯åŒç€ãŒã§ãã¦ã—ã¾ã†......æœªå‡¦ç†////////////////////
             }
         }
         
         if (sensor5Measure[sensor_number].input_order == 0xff)
         {
-            //–¢ŒŸoƒZƒ“ƒT‚Í–¢ŒŸo‚Ì‚Ü‚Ü
+            //æœªæ¤œå‡ºã‚»ãƒ³ã‚µã¯æœªæ¤œå‡ºã®ã¾ã¾
 #ifdef DEBUG_MEAS
             printf("Sensor%d is NO input!\n", (sensor_number + 1));   
 #endif
@@ -192,7 +192,7 @@ uint8_t checkInputOrder(void)
         }
         else if (sensor5Measure[sensor_number].input_order != input_order[sensor_number])
         {
-            //C³‚ª‚ ‚Á‚½ê‡
+            //ä¿®æ­£ãŒã‚ã£ãŸå ´åˆ
 #ifdef DEBUG_MEAS
             printf("(S%d) input Order (%d -> %d) is changed correctly!\n", sensor_number, sensor5Measure[sensor_number].input_order, input_order[sensor_number]);
 #endif
@@ -208,19 +208,19 @@ uint8_t checkInputOrder(void)
 
 uint8_t assignMeasureData(void)
 {
-    //‘ª’èƒf[ƒ^‚ğ‘ã“ü
-    //o—Í: —LŒø‘ª’èƒZƒ“ƒT[”
+    //æ¸¬å®šãƒ‡ãƒ¼ã‚¿ã‚’ä»£å…¥
+    //å‡ºåŠ›: æœ‰åŠ¹æ¸¬å®šã‚»ãƒ³ã‚µãƒ¼æ•°
     meas_stat_sor_t   sensorStat = SENSOR_STATUS_OK;
-    uint8_t     SensNum;                //ƒZƒ“ƒT”Ô† 0-4
-    uint8_t     firstSensor = 0;        //Å‰‚ÉƒIƒ“‚µ‚½ƒZƒ“ƒT[‚Ì”Ô†
-    uint8_t     validSensorCount = 0;   //—LŒø‘ª’èƒZƒ“ƒT[”‚ÌƒJƒEƒ“ƒg
+    uint8_t     SensNum;                //ã‚»ãƒ³ã‚µç•ªå· 0-4
+    uint8_t     firstSensor = 0;        //æœ€åˆã«ã‚ªãƒ³ã—ãŸã‚»ãƒ³ã‚µãƒ¼ã®ç•ªå·
+    uint8_t     validSensorCount = 0;   //æœ‰åŠ¹æ¸¬å®šã‚»ãƒ³ã‚µãƒ¼æ•°ã®ã‚«ã‚¦ãƒ³ãƒˆ
     
     for (SensNum = 0; SensNum < NUM_SENSOR; SensNum++)
     {
         switch(sensor5Measure[SensNum].input_order)
         {
             case 0:
-                //Å‰‚ÉƒIƒ“‚µ‚½ƒZƒ“ƒT[”Ô†
+                //æœ€åˆã«ã‚ªãƒ³ã—ãŸã‚»ãƒ³ã‚µãƒ¼ç•ªå·
                 firstSensor = SensNum;
                 
             case 1 ... (NUM_SENSOR - 1):
@@ -241,17 +241,17 @@ uint8_t assignMeasureData(void)
         sensor5Measure[SensNum].status = sensorStat;
     }
     
-    //ƒ^ƒCƒ}ƒJƒEƒ“ƒg·AŠÔ·A‹——£‚ÌŒvZ‚Æ‘ã“ü
+    //ã‚¿ã‚¤ãƒã‚«ã‚¦ãƒ³ãƒˆå·®ã€æ™‚é–“å·®ã€è·é›¢ã®è¨ˆç®—ã¨ä»£å…¥
     for (SensNum = 0; SensNum < NUM_SENSOR; SensNum++)
     {
         if (SENSOR_STATUS_OK == sensor5Measure[SensNum].status)
         {
-            //ƒXƒe[ƒ^ƒXOK‚Ì‚Æ‚«‚¾‚¯ŒvZA‘ã“ü
-            sensor5Measure[SensNum].delay_cnt       = sensor5Measure[SensNum].timer_cnt - sensor5Measure[firstSensor].timer_cnt;            //ƒJƒEƒ“ƒg·
-            sensor5Measure[SensNum].delay_time_usec = delay_time_usec(sensor5Measure[SensNum].delay_cnt);                                   //ƒJƒEƒ“ƒg’l¨ŠÔ
-            sensor5Measure[SensNum].comp_delay_usec = delay_comparator_usec(sensor5Measure[SensNum].delay_time_usec);                       //ƒRƒ“ƒpƒŒ[ƒ^‰“š’x‚êŠÔ„’èŒvZ   
-            sensor5Measure[SensNum].d_time_corr_usec = sensor5Measure[SensNum].delay_time_usec - sensor5Measure[SensNum].comp_delay_usec;   //•â³ŒãŠÔ
-            sensor5Measure[SensNum].distance_mm     = dist_delay_mm(sensor5Measure[SensNum].d_time_corr_usec);                              //ŠÔ¨‹——£
+            //ã‚¹ãƒ†ãƒ¼ã‚¿ã‚¹OKã®ã¨ãã ã‘è¨ˆç®—ã€ä»£å…¥
+            sensor5Measure[SensNum].delay_cnt       = sensor5Measure[SensNum].timer_cnt - sensor5Measure[firstSensor].timer_cnt;            //ã‚«ã‚¦ãƒ³ãƒˆå·®
+            sensor5Measure[SensNum].delay_time_usec = delay_time_usec(sensor5Measure[SensNum].delay_cnt);                                   //ã‚«ã‚¦ãƒ³ãƒˆå€¤â†’æ™‚é–“
+            sensor5Measure[SensNum].comp_delay_usec = delay_comparator_usec(sensor5Measure[SensNum].delay_time_usec);                       //ã‚³ãƒ³ãƒ‘ãƒ¬ãƒ¼ã‚¿å¿œç­”é…ã‚Œæ™‚é–“æ¨å®šè¨ˆç®—   
+            sensor5Measure[SensNum].d_time_corr_usec = sensor5Measure[SensNum].delay_time_usec - sensor5Measure[SensNum].comp_delay_usec;   //è£œæ­£å¾Œæ™‚é–“
+            sensor5Measure[SensNum].distance_mm     = dist_delay_mm(sensor5Measure[SensNum].d_time_corr_usec);                              //æ™‚é–“â†’è·é›¢
         }
     }
 
@@ -262,16 +262,16 @@ uint8_t assignMeasureData(void)
 //
 void clearData(void)
 {
-    //‘ª’èƒf[ƒ^‚ğƒNƒŠƒA
+    //æ¸¬å®šãƒ‡ãƒ¼ã‚¿ã‚’ã‚¯ãƒªã‚¢
     uint8_t i;
     
     sensorCnt = 0;
     
-    //‘ª’è’lƒNƒŠƒA
+    //æ¸¬å®šå€¤ã‚¯ãƒªã‚¢
     for (i = 0; i < NUM_SENSOR; i++)
     {
-        sensor5Measure[i].input_order = 0xff;      //–¢“ü—Í”»’è—p‚É0‚Å‚Í‚È‚­‚Ä0xff
-        sensor5Measure[i].timer_cnt = 0xffffffff;  //ƒ^ƒCƒ€‡‚ğŒˆ‚ß‚é‚Ì‚½‚ß‚É‰Šú’l‚ğÅ‘å’l(Å‰ºˆÊ‡ˆÊ‚É‚·‚é‚½‚ß)‚É‚µ‚Ä‚¨‚­
+        sensor5Measure[i].input_order = 0xff;      //æœªå…¥åŠ›åˆ¤å®šç”¨ã«0ã§ã¯ãªãã¦0xff
+        sensor5Measure[i].timer_cnt = 0xffffffff;  //ã‚¿ã‚¤ãƒ é †ã‚’æ±ºã‚ã‚‹æ™‚ã®ãŸã‚ã«åˆæœŸå€¤ã‚’æœ€å¤§å€¤(æœ€ä¸‹ä½é †ä½ã«ã™ã‚‹ãŸã‚)ã«ã—ã¦ãŠã
         sensor5Measure[i].delay_cnt = 0;
         sensor5Measure[i].delay_time_usec = 0;
         sensor5Measure[i].comp_delay_usec = 0;
@@ -299,37 +299,37 @@ void clearData(void)
 
 float   dist_delay_mm(float time_usec)
 {
-    //ŠÔ‚ğ‰¹‘¬‚©‚ç‹——£‚ÉŒvZ
+    //æ™‚é–“ã‚’éŸ³é€Ÿã‹ã‚‰è·é›¢ã«è¨ˆç®—
     return  time_usec * v_air_mps() / 1000;
 }
 
 
 float   v_air_mps(void)
 {
-    //‰¹‘¬m/sec‚ğ‹‚ß‚é 
+    //éŸ³é€Ÿm/secã‚’æ±‚ã‚ã‚‹ 
     return 331.5 + 0.61 * air_temp_degree_c;
 }
 
 
 float   delay_time_usec(uint32_t timer_count)
 {
-    //ƒ^ƒCƒ}[ƒJƒEƒ“ƒg’l‚ğÀŠÔusec‚É•ÏŠ·
+    //ã‚¿ã‚¤ãƒãƒ¼ã‚«ã‚¦ãƒ³ãƒˆå€¤ã‚’å®Ÿæ™‚é–“usecã«å¤‰æ›
     return (float)timer_count / (TMR2_FrequencyGet() / 1000000);
 }
 
 
 float   delay_comparator_usec(float delay_time)
 {
-    //ƒRƒ“ƒpƒŒ[ƒ^‰“š’x‚êŠÔ@[@‹——£‚É‚æ‚Á‚Ä‰¹‚ª¬‚³‚­‚È‚è’x‚ê‚é
-    //ƒZƒ“ƒT[‚ª‰¹‚ğE‚Á‚Ä‚©‚çƒRƒ“ƒpƒŒ[ƒ^‚ªƒIƒ“‚·‚é‚Ü‚Å‚Ì’x‚êŠÔusec
-    //delay_time:’…’e`ƒZƒ“ƒTƒIƒ“‚Ü‚Å‚ÌŠÔ‚Å‘ã—pBŠÈ—ª‰»
-    //–{—ˆ‚ÍƒZƒ“ƒT`’…’e“_‚Ì‹——£‚É‚æ‚é‚¯‚ê‚ÇA‚»‚ê‚â‚é‚É‚Í‹——£ŒvZŒã‚É‚à‚¤ˆê“x•â³‚µ‚Ä‹——£‚ğŒvZ‚µ’¼‚³‚È‚¢‚Æ‚¢‚¯‚È‚¢
+    //ã‚³ãƒ³ãƒ‘ãƒ¬ãƒ¼ã‚¿å¿œç­”é…ã‚Œæ™‚é–“ã€€ãƒ¼ã€€è·é›¢ã«ã‚ˆã£ã¦éŸ³ãŒå°ã•ããªã‚Šé…ã‚Œã‚‹
+    //ã‚»ãƒ³ã‚µãƒ¼ãŒéŸ³ã‚’æ‹¾ã£ã¦ã‹ã‚‰ã‚³ãƒ³ãƒ‘ãƒ¬ãƒ¼ã‚¿ãŒã‚ªãƒ³ã™ã‚‹ã¾ã§ã®é…ã‚Œæ™‚é–“usec
+    //delay_time:ç€å¼¾ï½ã‚»ãƒ³ã‚µã‚ªãƒ³ã¾ã§ã®æ™‚é–“ã§ä»£ç”¨ã€‚ç°¡ç•¥åŒ–
+    //æœ¬æ¥ã¯ã‚»ãƒ³ã‚µï½ç€å¼¾ç‚¹ã®è·é›¢ã«ã‚ˆã‚‹ã‘ã‚Œã©ã€ãã‚Œã‚„ã‚‹ã«ã¯è·é›¢è¨ˆç®—å¾Œã«ã‚‚ã†ä¸€åº¦è£œæ­£ã—ã¦è·é›¢ã‚’è¨ˆç®—ã—ç›´ã•ãªã„ã¨ã„ã‘ãªã„
     
     float   correct_time;
     
 //DEBUG   
 #ifndef COMP_DELAY_TIME_OFF
-    correct_time = delay_a * delay_time + delay_b;  //•â³ŒW”@dt‚Í10`16‚­‚ç‚¢time‚Í0`300usec
+    correct_time = delay_a * delay_time + delay_b;  //è£œæ­£ä¿‚æ•°ã€€dtã¯10ï½16ãã‚‰ã„timeã¯0ï½300usec
 #else
     correct_time = 0;
 #endif    
@@ -340,11 +340,11 @@ float   delay_comparator_usec(float delay_time)
 
 float   impact_time_msec(float r0_mm)
 {
-    //r0‚©‚ç’…’e‚Ì‰¹‘¬’x‚ê•ª‚ğ„’èŒvZ
-    //’…’e‚ÍÅ‰‚ÌƒZƒ“ƒTƒIƒ“‚æ‚è‘O‚Ì
-    //‰–ƒr”Ât2‚Ì’†‚ğ“`‚í‚éŠÔ(•\‚É‹Ê‚ª“–‚½‚èA— –Ê‚É“`‚í‚éŠÔ)‚àƒvƒ‰ƒX‚·‚é
-#define TARGET_PLATE_T_MM   2.0     //“î¿‰–ƒr‚Ìƒ}ƒg”Â‚ÌŒú‚³ mm
-#define V_PLATE_MPS         2300    //“î¿‰–ƒr”Â’†‚Ì‰¹‘¬ m/sec(= mm/msec)
+    //r0ã‹ã‚‰ç€å¼¾æ™‚åˆ»ã®éŸ³é€Ÿé…ã‚Œåˆ†ã‚’æ¨å®šè¨ˆç®—
+    //ç€å¼¾æ™‚åˆ»ã¯æœ€åˆã®ã‚»ãƒ³ã‚µã‚ªãƒ³ã‚ˆã‚Šå‰ã®æ™‚åˆ»
+    //å¡©ãƒ“æ¿t2ã®ä¸­ã‚’ä¼ã‚ã‚‹æ™‚é–“(è¡¨ã«ç‰ãŒå½“ãŸã‚Šã€è£é¢ã«ä¼ã‚ã‚‹æ™‚é–“)ã‚‚ãƒ—ãƒ©ã‚¹ã™ã‚‹
+#define TARGET_PLATE_T_MM   2.0     //è»Ÿè³ªå¡©ãƒ“ã®ãƒãƒˆæ¿ã®åšã• mm
+#define V_PLATE_MPS         2300    //è»Ÿè³ªå¡©ãƒ“æ¿ä¸­ã®éŸ³é€Ÿ m/sec(= mm/msec)
     float   dt_t2_msec;
     
     dt_t2_msec = (float)TARGET_PLATE_T_MM / V_PLATE_MPS;    //msec
@@ -358,9 +358,9 @@ float   impact_time_msec(float r0_mm)
 
 void detectSensor1(uintptr_t context)
 {
-    //ƒZƒ“ƒT1Š„
-    impact_PT4_On();                                               //”»’è•s—vFÅ‰‚ÌƒZƒ“ƒTƒIƒ“‚ÅƒZƒbƒg‚³‚ê‚é‚Ì‚Å2‚Â–ÚˆÈ~‚ÌƒZƒ“ƒT‚ÅÄƒZƒbƒg‚³‚ê‚Ä‚à‚Æ‚­‚É‰e‹¿‚Í–³‚¢
-    sensor5Measure[SENSOR1].timer_cnt = ICAP1_CaptureBufferRead();   //“Ç‚İo‚µ‚ğ‚µ‚È‚¢‚ÆŠ„ƒtƒ‰ƒO‚ğƒNƒŠƒA‚Å‚«‚¸AÄŠ„‚ª“ü‚Á‚Ä‚µ‚Ü‚¤
+    //ã‚»ãƒ³ã‚µ1å‰²è¾¼
+    impact_PT4_On();                                               //åˆ¤å®šä¸è¦ï¼šæœ€åˆã®ã‚»ãƒ³ã‚µã‚ªãƒ³ã§ã‚»ãƒƒãƒˆã•ã‚Œã‚‹ã®ã§2ã¤ç›®ä»¥é™ã®ã‚»ãƒ³ã‚µã§å†ã‚»ãƒƒãƒˆã•ã‚Œã¦ã‚‚ã¨ãã«å½±éŸ¿ã¯ç„¡ã„
+    sensor5Measure[SENSOR1].timer_cnt = ICAP1_CaptureBufferRead();   //èª­ã¿å‡ºã—ã‚’ã—ãªã„ã¨å‰²è¾¼ãƒ•ãƒ©ã‚°ã‚’ã‚¯ãƒªã‚¢ã§ããšã€å†å‰²è¾¼ãŒå…¥ã£ã¦ã—ã¾ã†
     ICAP1_Disable();
     sensor5Measure[SENSOR1].input_order = sensorCnt;
     sensorCnt++;   
@@ -369,7 +369,7 @@ void detectSensor1(uintptr_t context)
 
 void detectSensor2(uintptr_t context)
 {
-    //ƒZƒ“ƒT2Š„
+    //ã‚»ãƒ³ã‚µ2å‰²è¾¼
     impact_PT4_On();
     sensor5Measure[SENSOR2].timer_cnt = ICAP2_CaptureBufferRead();
     ICAP2_Disable();
@@ -380,7 +380,7 @@ void detectSensor2(uintptr_t context)
 
 void detectSensor3(uintptr_t context)
 {
-    //ƒZƒ“ƒT3Š„
+    //ã‚»ãƒ³ã‚µ3å‰²è¾¼
     impact_PT4_On();
     sensor5Measure[SENSOR3].timer_cnt = ICAP3_CaptureBufferRead();
     ICAP3_Disable();
@@ -391,7 +391,7 @@ void detectSensor3(uintptr_t context)
 
 void detectSensor4(uintptr_t context)
 {
-    //ƒZƒ“ƒT4Š„
+    //ã‚»ãƒ³ã‚µ4å‰²è¾¼
     impact_PT4_On();
     sensor5Measure[SENSOR4].timer_cnt = ICAP4_CaptureBufferRead();
     ICAP4_Disable();
@@ -402,7 +402,7 @@ void detectSensor4(uintptr_t context)
 
 void detectSensor5(uintptr_t context)
 {
-    //ƒZƒ“ƒT5Š„
+    //ã‚»ãƒ³ã‚µ5å‰²è¾¼
     impact_PT4_On();
     sensor5Measure[SENSOR5].timer_cnt = ICAP5_CaptureBufferRead();
     ICAP5_Disable();

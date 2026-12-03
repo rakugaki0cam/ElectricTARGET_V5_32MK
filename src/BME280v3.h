@@ -13,7 +13,7 @@
 //#include <stddef.h>
 
 //Global
-extern float    air_temp_degree_c;      //‹C‰·
+extern float    air_temp_degree_c;      //â€¹Câ€°Â·
 
 
 bool        BME280_Reset(void);

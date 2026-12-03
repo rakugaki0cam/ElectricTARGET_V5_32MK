@@ -1,9 +1,9 @@
 /*
  * dataDispSendV5.h
  * 
- * ����l��\���AESP �^�}���j�L���@���M
+ * 測定値を表示、ESP タマモニ有線　送信
  * 
- * measure_V5.h��蕪��
+ * measure_V5.hより分離
  *  2024.1.8
  *  
  */
@@ -14,14 +14,14 @@
 #define	DATA_DISPSEND_V5_H
 
 
-//��ʕ\�����[�h
+//画面表示モード
 typedef enum 
 {
-    NONE,                   //�o�͂Ȃ�
-    SINGLE_LINE,            //��ʕ\��:1�s/1��
-    MEAS_CALC,              //����l�ƌv�Z���ʂ܂Ƃ�
-    FULL_DEBUG,             //��ʕ\��:�f�o�b�O�p�v�Z�o�߂��t���\��
-    CSV_DATA,               //CSV�f�[�^�o���[�\�v�Z�p
+    NONE,                   //出力なし
+    SINGLE_LINE,            //画面表示:1行/1発
+    MEAS_CALC,              //測定値と計算結果まとめ
+    FULL_DEBUG,             //画面表示:デバッグ用計算経過もフル表示
+    CSV_DATA,               //CSVデータ出しー表計算用
     DEBUGGER_MODE_SOURCE_NUM
 } debugger_mode_sour_t;
 

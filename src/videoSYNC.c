@@ -1,13 +1,13 @@
 /*
  * File:   videoSYNC.c
  * 
- * ���˃^�C�~���O�A�r�f�I10�R�}���ƃ}�[�NLED��_��
+ * 発射タイミング、ビデオ10コマごとマークLEDを点灯
  * 
- * OCMP���W���[���ɂ��PWM�o��
+ * OCMPモジュールによるPWM出力
  * 
  * Revision history: 
- * 2024.03.15   main.c��蕪��
- * 2024.05.25   �X���[�v�O�ɃI�t����B
+ * 2024.03.15   main.cより分離
+ * 2024.05.25   スリープ前にオフする。
  * 
  */
 #include "header.h"
@@ -20,7 +20,7 @@ uint32_t    tmr4Pr;                 //Timer4 Priod - PWM reset
 
 void    videoSync_Init(uint8_t rate_fps)
 {
-    //�t���[�����[�g�̐ݒ�
+    //フレームレートの設定
     uint32_t d;
     
     if ((rate_fps <= 0) || (rate_fps > 100000))
@@ -44,7 +44,7 @@ void    videoSync_Init(uint8_t rate_fps)
 
 void    videoSync_Off(void)
 {
-    //����I�t����...�X���[�v��
+    //動作オフする...スリープ時
     OCMP1_Disable();
     TMR4_Stop();
 }
@@ -52,26 +52,26 @@ void    videoSync_Off(void)
 
 void    videoSync_Ready(void)
 {
-    //�^�C�}�J�E���^�l���Z�b�g�@�ҋ@��L�A�X�^�[�g��H�ɂȂ�悤�ɂ��邽��
+    //タイマカウンタ値をセット　待機でL、スタートでHになるようにするため
     TMR4 = tmr4Pr;
 }
 
 
 void    videoSync_Start(void)
 {
-    //LED�_�œ_���J�n
+    //LED点滅点灯開始
     TMR4_Start();       //OCMP(PWM)start
 }
 
 
 void    videoSync_Stop(void)
 {
-    //LED����
+    //LED消灯
     uint32_t    cnt = tmr4Pr << 1;
     
     while(VIDEO_SYNC_OUT_Get())
     {
-        //L�ɂȂ�̂�҂��Ď~�߂�
+        //Lになるのを待って止める
         cnt--;
         if (cnt <= 0)
         {
@@ -84,7 +84,7 @@ void    videoSync_Stop(void)
 }
     
 
-//�ڑ��o�H�ؑ�
+//接続経路切替
 void    VIDEO_SYNC_Wired(void)
 {
     //Wired(LAN.8) TamamoniPWM
@@ -120,7 +120,7 @@ void pwm_test(void)
     st = CLC3CONbits.LCOUT;
     printf("Wired -> CLC3CON.EN:%d\n", st);
 #else
-    VIDEO_SYNC_PWM();        //startup - WiFi�����ڑ�
+    VIDEO_SYNC_PWM();        //startup - WiFi無線接続
     st = CLC3CONbits.LCOUT;
     printf("Wireless -> CLC3CON.EN:%d\n", st);
 #endif
@@ -148,17 +148,17 @@ void pwm_test(void)
         if (PT1_WIRED_Get())
         {
             CORETIMER_DelayMs(5);
-            //�`���^�����O
+            //チャタリング
             
-            //�g�O��
+            //トグル
             printf("pt1:Hi...");
             if (toggle == 1)
             {
-                while(VIDEO_SYNC_OUT_Get());        //�~�߂����͕K��L�ɂȂ�̂�҂�
+                while(VIDEO_SYNC_OUT_Get());        //止めた時は必ずLになるのを待つ
                 videoSync_Stop();
                 printf("PWM stop  (TMR4 = %d)\n", TMR4_CounterGet());
                 //init
-                TMR4 = p;   //�^�C�}�J�E���^�l���Z�b�g
+                TMR4 = p;   //タイマカウンタ値をセット
                 toggle = 0;
             }
             else

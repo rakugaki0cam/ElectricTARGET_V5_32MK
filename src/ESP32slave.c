@@ -2,7 +2,7 @@
  * File:   ESP32slave.c
  * Comments: PIC32MK-MCJ Harmony
  * 
- * ESP32S3 Yellow Board LCD@@I2C slave
+ * ESP32S3 Yellow Board LCDã€€ã€€I2C slave
  * 
  * 3.3V I2C
  * 
@@ -15,30 +15,30 @@
 #include "ESP32slave.h"
 
 //DEBUGger printf (Global...header.h)
-//#define DEBUG_ESP_SLAVE_0_no    //Debug—pprintf(ƒGƒ‰[ŠÖ˜A)
-//#define DEBUG_ESP_SLAVE_2_no    //Debug—pprintf(ƒoƒbƒeƒŠ“dˆ³)
-//#define DEBUG_ESP_SLAVE_3_no    //Debug—pprintf(‘—Mƒf[ƒ^)
+//#define DEBUG_ESP_SLAVE_0_no    //Debugç”¨printf(ã‚¨ãƒ©ãƒ¼é–¢é€£)
+//#define DEBUG_ESP_SLAVE_2_no    //Debugç”¨printf(ãƒãƒƒãƒ†ãƒªé›»åœ§)
+//#define DEBUG_ESP_SLAVE_3_no    //Debugç”¨printf(é€ä¿¡ãƒ‡ãƒ¼ã‚¿)
     
 
 #define ESP_SLAVE_ID      0x25  //I2C ID ESP32S3 Yellow Board LCD&WiFi
 //register address
 typedef enum  {
-    REG_ID_CHECK        = 0x01, //IDŠm”F@•Ô“š"ESP"
-    ID_REPLY            = 0x32, //•Ô“šƒf[ƒ^    
-    REG_TARGET_CLEAR    = 0x08, //ƒ^[ƒQƒbƒgƒNƒŠƒAƒRƒ}ƒ“ƒh
-    REG_TARGET_DEFAULT  = 0x09, //ƒ^[ƒQƒbƒgƒfƒtƒHƒ‹ƒgƒZƒbƒgƒRƒ}ƒ“ƒh
-    REG_TARGET_OFFSET   = 0x0a, //ƒ^[ƒQƒbƒgYƒIƒtƒZƒbƒgƒRƒ}ƒ“ƒh
-    REG_TARGET_AIMPOINT = 0x0b, //ƒ^[ƒQƒbƒg‘_“_ƒZƒbƒgƒRƒ}ƒ“ƒh
-    REG_TARGET_BRIGHT   = 0x0c, //ƒ^[ƒQƒbƒg‹P“xƒZƒbƒgƒRƒ}ƒ“ƒh
-    REG_TARGET_SLEEP    = 0x0d, //ƒ^[ƒQƒbƒgƒXƒŠ[ƒvƒRƒ}ƒ“ƒh
-    DATA_SLEEP_KEY      = 0x99, //ƒXƒŠ[ƒv‚Ìkey
+    REG_ID_CHECK        = 0x01, //IDç¢ºèªã€€è¿”ç­”"ESP"
+    ID_REPLY            = 0x32, //è¿”ç­”ãƒ‡ãƒ¼ã‚¿    
+    REG_TARGET_CLEAR    = 0x08, //ã‚¿ãƒ¼ã‚²ãƒƒãƒˆã‚¯ãƒªã‚¢ã‚³ãƒãƒ³ãƒ‰
+    REG_TARGET_DEFAULT  = 0x09, //ã‚¿ãƒ¼ã‚²ãƒƒãƒˆãƒ‡ãƒ•ã‚©ãƒ«ãƒˆã‚»ãƒƒãƒˆã‚³ãƒãƒ³ãƒ‰
+    REG_TARGET_OFFSET   = 0x0a, //ã‚¿ãƒ¼ã‚²ãƒƒãƒˆYã‚ªãƒ•ã‚»ãƒƒãƒˆã‚³ãƒãƒ³ãƒ‰
+    REG_TARGET_AIMPOINT = 0x0b, //ã‚¿ãƒ¼ã‚²ãƒƒãƒˆç‹™ç‚¹ã‚»ãƒƒãƒˆã‚³ãƒãƒ³ãƒ‰
+    REG_TARGET_BRIGHT   = 0x0c, //ã‚¿ãƒ¼ã‚²ãƒƒãƒˆè¼åº¦ã‚»ãƒƒãƒˆã‚³ãƒãƒ³ãƒ‰
+    REG_TARGET_SLEEP    = 0x0d, //ã‚¿ãƒ¼ã‚²ãƒƒãƒˆã‚¹ãƒªãƒ¼ãƒ—ã‚³ãƒãƒ³ãƒ‰
+    DATA_SLEEP_KEY      = 0x99, //ã‚¹ãƒªãƒ¼ãƒ—ã®key
             
-    REG_DATA_IMPACT     = 0x20, //’…’eƒf[ƒ^‚ğ‘—‚é
-    REG_DATA_PT1CON     = 0x2c, //PT1—LüA–³ü‚ªØ‚è‘Ö‚í‚Á‚½‚É‘—‚é
-    REG_DATA_TEMP       = 0x2d, //‰·“xƒf[ƒ^‚ğ‘—‚é
-    REG_DATA_BAT        = 0x2f, //ƒoƒbƒeƒŠ[ƒf[ƒ^‚ğ‘—‚é
+    REG_DATA_IMPACT     = 0x20, //ç€å¼¾ãƒ‡ãƒ¼ã‚¿ã‚’é€ã‚‹
+    REG_DATA_PT1CON     = 0x2c, //PT1æœ‰ç·šã€ç„¡ç·šãŒåˆ‡ã‚Šæ›¿ã‚ã£ãŸæ™‚ã«é€ã‚‹
+    REG_DATA_TEMP       = 0x2d, //æ¸©åº¦ãƒ‡ãƒ¼ã‚¿ã‚’é€ã‚‹
+    REG_DATA_BAT        = 0x2f, //ãƒãƒƒãƒ†ãƒªãƒ¼ãƒ‡ãƒ¼ã‚¿ã‚’é€ã‚‹
             
-    REG_DATA_MESSAGE    = 0x50, //ƒeƒLƒXƒgƒf[ƒ^‚ğ‘—‚é
+    REG_DATA_MESSAGE    = 0x50, //ãƒ†ã‚­ã‚¹ãƒˆãƒ‡ãƒ¼ã‚¿ã‚’é€ã‚‹
  
 } esp_register_t;
 
@@ -48,7 +48,7 @@ bool ESP32slave_Init(void)
     //ESP32 I2C slave ID check   
 #define DEBUG32_1//_no
     
-    uint8_t i2cRxData [4] = {0,0,0,0};  //ƒGƒ“ƒhƒ}[ƒN‚ğŠÜ‚Ş
+    uint8_t i2cRxData [4] = {0,0,0,0};  //ã‚¨ãƒ³ãƒ‰ãƒãƒ¼ã‚¯ã‚’å«ã‚€
     uint8_t reply[] = "ESP";
     
     printf("ESP32S3 init ");
@@ -60,7 +60,7 @@ bool ESP32slave_Init(void)
     
     if (strcmp((char*)i2cRxData, (char*)reply) != 0)
     {
-        //•Ô“š•sˆê’v
+        //è¿”ç­”ä¸ä¸€è‡´
         printf("error!\n");
         return ERROR;
     }
@@ -76,7 +76,7 @@ bool ESP32slave_Init(void)
 
 bool ESP32slave_ClearCommand(void)
 {  
-    //ESP32‚Öƒ^[ƒQƒbƒgƒNƒŠƒA
+    //ESP32ã¸ã‚¿ãƒ¼ã‚²ãƒƒãƒˆã‚¯ãƒªã‚¢
     printf("> target clear\n");
     if (i2c1_Write1byteRegister(ESP_SLAVE_ID, REG_TARGET_CLEAR, 0))
     {
@@ -92,7 +92,7 @@ bool ESP32slave_ClearCommand(void)
 /*
 bool ESP32slave_DefaultSetCommand(void)
 {  
-    //ESP32‚Öƒ^[ƒQƒbƒgƒfƒtƒHƒ‹ƒgƒZƒbƒeƒBƒ“ƒO
+    //ESP32ã¸ã‚¿ãƒ¼ã‚²ãƒƒãƒˆãƒ‡ãƒ•ã‚©ãƒ«ãƒˆã‚»ãƒƒãƒ†ã‚£ãƒ³ã‚°
     printf("> target default set \n");
     if (i2c1_Write1byteRegister(ESP_SLAVE_ID, REG_TARGET_DEFAULT, 0))
     {
@@ -107,7 +107,7 @@ bool ESP32slave_DefaultSetCommand(void)
 
 bool ESP32slave_OffSetCommand(float offSet)
 {  
-    //ESP32‚ÖƒIƒtƒZƒbƒgƒRƒ}ƒ“ƒh
+    //ESP32ã¸ã‚ªãƒ•ã‚»ãƒƒãƒˆã‚³ãƒãƒ³ãƒ‰
     uint8_t val;
     
     if ((offSet < -40) || (offSet > 35))
@@ -115,7 +115,7 @@ bool ESP32slave_OffSetCommand(float offSet)
         printf("error (-40~35) \n");
         return ERROR;
     }
-    //1ƒoƒCƒg”’l‚É•ÏŠ·
+    //1ãƒã‚¤ãƒˆæ•°å€¤ã«å¤‰æ›
     val = (uint8_t)(offSet + 128);
     printf("> target Y offset %4d \n", val - 128);
     if (i2c1_Write1byteRegister(ESP_SLAVE_ID, REG_TARGET_OFFSET, val))
@@ -131,13 +131,13 @@ bool ESP32slave_OffSetCommand(float offSet)
 
 bool ESP32slave_AimpointCommand(float aimPoint)
 {  
-    //ESP32‚Ö‘_“_ƒZƒbƒgƒRƒ}ƒ“ƒh
+    //ESP32ã¸ç‹™ç‚¹ã‚»ãƒƒãƒˆã‚³ãƒãƒ³ãƒ‰
     if ((aimPoint < 30) || (aimPoint > 120))
     {
         printf("error (30~120) \n");
         return ERROR;
     }
-    //1ƒoƒCƒg”’l‚É•ÏŠ·
+    //1ãƒã‚¤ãƒˆæ•°å€¤ã«å¤‰æ›
     printf("> aimpoint set %3.0f \n", aimPoint);
     if (i2c1_Write1byteRegister(ESP_SLAVE_ID, REG_TARGET_AIMPOINT, (uint8_t)aimPoint))
     {
@@ -152,7 +152,7 @@ bool ESP32slave_AimpointCommand(float aimPoint)
 
 bool ESP32slave_BrightnessCommand(float brightness)
 {  
-    //ESP32‚Ö‹P“xƒZƒbƒgƒRƒ}ƒ“ƒh
+    //ESP32ã¸è¼åº¦ã‚»ãƒƒãƒˆã‚³ãƒãƒ³ãƒ‰
     if ((brightness < 0) || (brightness > 250))
     {
         printf("error (0~250) \n");
@@ -177,9 +177,9 @@ bool ESP32slave_BrightnessCommand(float brightness)
 
 bool ESP32slave_SendImpactData(uint8_t* dataToEsp, uint8_t len)
 {
-    //’…’eƒf[ƒ^‚ğ‘—M
-    //len:ƒoƒCƒg”
-    //‘—‚é‘O‚Ì•Ï”‚ÌŒ^‚ÍŒÄ‚Ño‚µ‚ÌÛ(uint8_t*)‚ÅƒLƒƒƒXƒg‚·‚ê‚Î@‚È‚ñ‚Å‚àOKB
+    //ç€å¼¾ãƒ‡ãƒ¼ã‚¿ã‚’é€ä¿¡
+    //len:ãƒã‚¤ãƒˆæ•°
+    //é€ã‚‹å‰ã®å¤‰æ•°ã®å‹ã¯å‘¼ã³å‡ºã—ã®éš›(uint8_t*)ã§ã‚­ãƒ£ã‚¹ãƒˆã™ã‚Œã°ã€€ãªã‚“ã§ã‚‚OKã€‚
 
     if (i2c1_WriteDataBlock(ESP_SLAVE_ID, REG_DATA_IMPACT, &dataToEsp[0], len))
     {
@@ -191,12 +191,12 @@ bool ESP32slave_SendImpactData(uint8_t* dataToEsp, uint8_t len)
     return OK;
 }
     
-/*  ƒ|ƒCƒ“ƒ^•Ï”‚ğ—§‚Ä‚È‚­‚Ä‚à‚Å‚«‚é‚Ì‚ÅA‚±‚Ì‚â‚è•û‚Í–³‘Ê‚¾‚¯‚Çƒ|ƒCƒ“ƒ^‚ğ—‰ğ‚·‚é‚Ì‚É‚Í—Ç‚¢‚©‚àB
+/*  ãƒã‚¤ãƒ³ã‚¿å¤‰æ•°ã‚’ç«‹ã¦ãªãã¦ã‚‚ã§ãã‚‹ã®ã§ã€ã“ã®ã‚„ã‚Šæ–¹ã¯ç„¡é§„ã ã‘ã©ãƒã‚¤ãƒ³ã‚¿ã‚’ç†è§£ã™ã‚‹ã®ã«ã¯è‰¯ã„ã‹ã‚‚ã€‚
 bool ESP32slave_SendImpactData(float* impactData, uint8_t len){
-    //’…’eƒf[ƒ^‚ğ‘—M
-    //float 4ƒoƒCƒg•Ï”‚ğ1ƒoƒCƒg‚²‚Æ‚Ì”z—ñ‚É•ÏŠ·
+    //ç€å¼¾ãƒ‡ãƒ¼ã‚¿ã‚’é€ä¿¡
+    //float 4ãƒã‚¤ãƒˆå¤‰æ•°ã‚’1ãƒã‚¤ãƒˆã”ã¨ã®é…åˆ—ã«å¤‰æ›
     uint8_t     dataToEsp[len];
-    uint8_t*    pointerByte;    //ƒ|ƒCƒ“ƒ^•Ï” - uint8_t‚È‚Ì‚Å1ƒoƒCƒg‚¸‚Âi‚Ş
+    uint8_t*    pointerByte;    //ãƒã‚¤ãƒ³ã‚¿å¤‰æ•° - uint8_tãªã®ã§1ãƒã‚¤ãƒˆãšã¤é€²ã‚€
     uint8_t     i;
     
     pointerByte = (uint8_t*)&impactData[0];
@@ -215,8 +215,8 @@ bool ESP32slave_SendImpactData(float* impactData, uint8_t len){
 
 bool ESP32slave_SendPT1Connect(uint8_t pt1ConnectFrom)
 {
-    //PT1Ú‘±ƒXƒe[ƒ^ƒX‚ğESP32‚Ö‘—‚é
-    //pt1ConnectFrom..0:—LüLAN, 1:–³üWIFI (pt1con_sor_t)
+    //PT1æ¥ç¶šã‚¹ãƒ†ãƒ¼ã‚¿ã‚¹ã‚’ESP32ã¸é€ã‚‹
+    //pt1ConnectFrom..0:æœ‰ç·šLAN, 1:ç„¡ç·šWIFI (pt1con_sor_t)
     uint8_t     dataToEsp[1];
 
     dataToEsp[0] = pt1ConnectFrom;
@@ -233,8 +233,8 @@ bool ESP32slave_SendPT1Connect(uint8_t pt1ConnectFrom)
 
 bool ESP32slave_SendTempData(uint32_t temp)
 {
-    //‹C‰·ƒf[ƒ^‚ğESP32‚Ö‘—‚é
-    //temp:‰·“xƒf[ƒ^
+    //æ°—æ¸©ãƒ‡ãƒ¼ã‚¿ã‚’ESP32ã¸é€ã‚‹
+    //temp:æ¸©åº¦ãƒ‡ãƒ¼ã‚¿
     uint8_t     dataToEsp[2];
 
     dataToEsp[0] = (uint8_t)(temp >> 8) & 0xff;
@@ -253,8 +253,8 @@ bool ESP32slave_SendTempData(uint32_t temp)
 
 bool ESP32slave_SendBatData(uint8_t* dataToEsp) 
 {
-    //ƒoƒbƒeƒŠ“dˆ³Œv‘ª‚µESP32‚Ö‘—‚é
-    //init=1:‰‰ñ
+    //ãƒãƒƒãƒ†ãƒªé›»åœ§è¨ˆæ¸¬ã—ESP32ã¸é€ã‚‹
+    //init=1:åˆå›
     
     float       batV;
         
@@ -262,7 +262,7 @@ bool ESP32slave_SendBatData(uint8_t* dataToEsp)
 #ifdef DEBUG_ESP_SLAVE_2
     printf("\nBatV:%4.2fV", batV);
 #endif
-    batV *= 1000;            //1000”{’l
+    batV *= 1000;            //1000å€å€¤
 
     ip5306_ReadStatus(&dataToEsp[0]);
     
@@ -271,7 +271,7 @@ bool ESP32slave_SendBatData(uint8_t* dataToEsp)
     {
         return OK;
     }
-    //dataToEsp[0]-> bat status data ip5306_read_status‚Åæ“¾
+    //dataToEsp[0]-> bat status data ip5306_read_statusã§å–å¾—
     dataToEsp[1] = ((uint16_t)batV >> 8) & 0xff;
     dataToEsp[2] = (uint16_t)batV & 0xff;
 
@@ -291,7 +291,7 @@ bool ESP32slave_SendBatData(uint8_t* dataToEsp)
 
 bool ESP32slave_SendMessage(uint8_t* textStr) 
 {
-    //ƒeƒLƒXƒgƒƒbƒZ[ƒW‚ğESP32‚Ö‘—‚éBESP‘¤‚ÅLCD‚É•\¦    
+    //ãƒ†ã‚­ã‚¹ãƒˆãƒ¡ãƒƒã‚»ãƒ¼ã‚¸ã‚’ESP32ã¸é€ã‚‹ã€‚ESPå´ã§LCDã«è¡¨ç¤º    
     if (i2c1_WriteDataBlock(ESP_SLAVE_ID, REG_DATA_MESSAGE, textStr, strlen((char*)textStr)))
     {
 #ifdef DEBUG_ESP_SLAVE_0
@@ -309,7 +309,7 @@ bool ESP32slave_SendMessage(uint8_t* textStr)
 
 bool ESP32slave_SleepCommand(void)
 {  
-    //ESP32‚ÖƒXƒŠ[ƒv—v¿
+    //ESP32ã¸ã‚¹ãƒªãƒ¼ãƒ—è¦è«‹
 
     if (i2c1_Write1byteRegister(ESP_SLAVE_ID, REG_TARGET_SLEEP, DATA_SLEEP_KEY))
     {

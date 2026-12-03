@@ -3,60 +3,60 @@
  * 
  * Comments: PIC32MK-MCJ Harmony
  * 
- * BOSCH BME/BMP280 ‰·“x@¼“x@‹Cˆ³ƒZƒ“ƒT[@ƒ‚ƒWƒ…[ƒ‹@I2C
- * BMP280 (¼“x–³‚µ)ƒ‚ƒWƒ…[ƒ‹‚É‘Î‰
- * MCC -> Harmony‚É‘Î‰
+ * BOSCH BME/BMP280 æ¸©åº¦ã€€æ¹¿åº¦ã€€æ°—åœ§ã‚»ãƒ³ã‚µãƒ¼ã€€ãƒ¢ã‚¸ãƒ¥ãƒ¼ãƒ«ã€€I2C
+ * BMP280 (æ¹¿åº¦ç„¡ã—)ãƒ¢ã‚¸ãƒ¥ãƒ¼ãƒ«ã«å¯¾å¿œ
+ * MCC -> Harmonyã«å¯¾å¿œ
  * 
  * 3.3V I2C
  * 
  * Revision history: 
- * 2024.01.02   v3 BME280_v2‚æ‚è”h¶ ƒ^ƒ}ƒ‚ƒjŒÅ—Lˆ—(•\¦“™)•”•ª‚ÍÁ‹
- * 2024.01.06   ‰Šúİ’è‘O‚ÉƒŠƒZƒbƒg‚ğ’Ç‰Á
+ * 2024.01.02   v3 BME280_v2ã‚ˆã‚Šæ´¾ç”Ÿ ã‚¿ãƒãƒ¢ãƒ‹å›ºæœ‰å‡¦ç†(è¡¨ç¤ºç­‰)éƒ¨åˆ†ã¯æ¶ˆå»
+ * 2024.01.06   åˆæœŸè¨­å®šå‰ã«ãƒªã‚»ãƒƒãƒˆã‚’è¿½åŠ 
  * 
  */
 #include "header.h"
 #include "BME280v3.h"
 
 
-//BME/BMP280 I2CÚ‘±(CSB:VDD -> I2C)
+//BME/BMP280 I2Cæ¥ç¶š(CSB:VDD -> I2C)
 #define     BME280_ID       0x76    //SDO=GND
 //#define     BME280_ID       0x77    //SDO=Vdd
 //register
-//•â³ƒf[ƒ^
-#define     TRIM_PARA_ADD1  0x88    //0x88~0x8d T1~T3:‰·“x, 0x8e~0x9f P1~P9:‹Cˆ³
-#define     TRIM_PARA_ADD2  0xA1    //0xa1 H1:¼“x          BME‚Ì‚İ
-#define     TRIM_PARA_ADD3  0xE1    //0xe1`0xe7 H2~H7:¼“x BME‚Ì‚İ
+//è£œæ­£ãƒ‡ãƒ¼ã‚¿
+#define     TRIM_PARA_ADD1  0x88    //0x88~0x8d T1~T3:æ¸©åº¦, 0x8e~0x9f P1~P9:æ°—åœ§
+#define     TRIM_PARA_ADD2  0xA1    //0xa1 H1:æ¹¿åº¦          BMEã®ã¿
+#define     TRIM_PARA_ADD3  0xE1    //0xe1ï½0xe7 H2~H7:æ¹¿åº¦ BMEã®ã¿
 //
 #define     REG_ID_CHECK    0xd0
 #define     ID_BME280_REP   0x60    //BME(P,T,H) reply value
 #define     ID_BMP280_REP   0x58    //BMP(P,T) reply value
 //
-#define     REG_RESET       0xe0    //ƒpƒ[ƒIƒ“ƒŠƒZƒbƒg
-#define     DATA_RESET      0xb6    //ƒŠƒZƒbƒgÀs‚É‘‚«‚Şƒf[ƒ^
+#define     REG_RESET       0xe0    //ãƒ‘ãƒ¯ãƒ¼ã‚ªãƒ³ãƒªã‚»ãƒƒãƒˆ
+#define     DATA_RESET      0xb6    //ãƒªã‚»ãƒƒãƒˆå®Ÿè¡Œæ™‚ã«æ›¸ãè¾¼ã‚€ãƒ‡ãƒ¼ã‚¿
 //
-#define     REG_CTRL_HUM    0xf2    //ƒI[ƒo[ƒTƒ“ƒvƒŠƒ“ƒOHum(BME280 only)
-#define     REG_STAT        0xf3    //ƒXƒe[ƒ^ƒX(Read only)[bit3]measurering, [bit0]im_update
-#define     REG_CTRL_MEAS   0xf4    //ƒI[ƒo[ƒTƒ“ƒvƒŠƒ“ƒOTemp, press & Àsƒ‚[ƒh
-#define     REG_CONFIG      0xf5    //ŠÔŠÔŠuAƒtƒBƒ‹ƒ^[İ’è
-//‘ª’èƒf[ƒ^
+#define     REG_CTRL_HUM    0xf2    //ã‚ªãƒ¼ãƒãƒ¼ã‚µãƒ³ãƒ—ãƒªãƒ³ã‚°Hum(BME280 only)
+#define     REG_STAT        0xf3    //ã‚¹ãƒ†ãƒ¼ã‚¿ã‚¹(Read only)[bit3]measurering, [bit0]im_update
+#define     REG_CTRL_MEAS   0xf4    //ã‚ªãƒ¼ãƒãƒ¼ã‚µãƒ³ãƒ—ãƒªãƒ³ã‚°Temp, press & å®Ÿè¡Œãƒ¢ãƒ¼ãƒ‰
+#define     REG_CONFIG      0xf5    //æ™‚é–“é–“éš”ã€ãƒ•ã‚£ãƒ«ã‚¿ãƒ¼è¨­å®š
+//æ¸¬å®šãƒ‡ãƒ¼ã‚¿
 #define     REG_PRESS       0xF7    //0xF7:[19:12], 0xF8:[11:4], 0xF9[bit7:4]:[3:0]
 #define     REG_TEMP        0xFA    //0xFA:[19:12], 0xFB:[11:4], 0xFC[bit7:4]:[3:0]
 #define     REG_HUMID       0xFD    //0xFD:[15:8], 0xFE:[7:0]
     
-//”¼ŠpƒJƒ^ƒJƒiƒAƒXƒL[ƒR[ƒh
-#define     DEG             0xdf    // deg = 'ß'  “x‚Ì”¼ŠpƒJƒi  
-#define     DEG_C           0x8b    // degC = ''  ‚Ì”¼ŠpƒJƒi  
+//åŠè§’ã‚«ã‚¿ã‚«ãƒŠã‚¢ã‚¹ã‚­ãƒ¼ã‚³ãƒ¼ãƒ‰
+#define     DEG             0xdf    // deg = 'ï¾Ÿ'  åº¦ã®åŠè§’ã‚«ãƒŠ  
+#define     DEG_C           0x8b    // degC = 'â„ƒ'  ã®åŠè§’ã‚«ãƒŠ  
 
 //Global
-float       air_temp_degree_c;      //‹C‰·
+float       air_temp_degree_c;      //æ°—æ¸©
 
 
 //local
-//“Ç‚İo‚µƒf[ƒ^
+//èª­ã¿å‡ºã—ãƒ‡ãƒ¼ã‚¿
 uint32_t    Temp32AdcData;      
 uint32_t    Pres32AdcData;
 uint32_t    Humi32AdcData;
-//ŒvZ’l
+//è¨ˆç®—å€¤
 int32_t     TempS32x100;
 uint32_t    PresU32x100;
 uint32_t    HumiU32x1024;
@@ -70,8 +70,8 @@ typedef enum
 bm_type_t   bmeFlag = BMP280;
     
 //
-int32_t     t_fine;                 //¸–§‹C‰·@‹Cˆ³•â³‚É‚àg—p
-uint16_t    dig_T1;                 //ƒZƒ“ƒT[•â³’l
+int32_t     t_fine;                 //ç²¾å¯†æ°—æ¸©ã€€æ°—åœ§è£œæ­£ã«ã‚‚ä½¿ç”¨
+uint16_t    dig_T1;                 //ã‚»ãƒ³ã‚µãƒ¼è£œæ­£å€¤
 int16_t     dig_T2;
 int16_t     dig_T3;
  
@@ -121,7 +121,7 @@ bool BME280_Init(void)
     {
         return ERROR;
     }
-    //power on resetŒã‚Ísleep mode
+    //power on resetå¾Œã¯sleep mode
 
     //ID check
     if (i2c1_Read1byteRegister(BME280_ID, REG_ID_CHECK, i2cRxData))
@@ -145,15 +145,15 @@ bool BME280_Init(void)
             break;
     }
     
-    //•â³’l“Ç‚İo‚µ
+    //è£œæ­£å€¤èª­ã¿å‡ºã—
     if (BME280_TrimRead())
     {
         printf("error!\n");
         return ERROR;
     }
     
-    //Config  ’ˆÓ!) ‘‚Ì©“®ƒCƒ“ƒNƒŠƒƒ“ƒg–³‚µ 
-    uint8_t t_sb = 0b000;       //[bit7:5]standby period(NormalMode) conversion time‚ÍŠÜ‚Ü‚È‚¢B5(x1)~40(o.s. x16)msec‚©‚©‚é
+    //Config  æ³¨æ„!) æ›¸è¾¼æ™‚ã®è‡ªå‹•ã‚¤ãƒ³ã‚¯ãƒªãƒ¡ãƒ³ãƒˆç„¡ã— 
+    uint8_t t_sb = 0b000;       //[bit7:5]standby period(NormalMode) conversion timeã¯å«ã¾ãªã„ã€‚5(x1)~40(o.s. x16)msecã‹ã‹ã‚‹
                                 // 000:0.5ms, 001:62.5ms 010:125ms, 011:250ms, 100:500ms, 101:1000ms,
                                 //(BME) 110:10ms, 111:20ms
                                 //(BMP) 110:2000ms, 111:4000ms
@@ -174,7 +174,7 @@ bool BME280_Init(void)
             return ERROR; 
         }
     }
-    //Oversampling Temp Press & Mode -> Normal‚Å‘ª’è‚ªn‚Ü‚é
+    //Oversampling Temp Press & Mode -> Normalã§æ¸¬å®šãŒå§‹ã¾ã‚‹
     uint8_t osrs_t = 0b010;     //[bit7:5]OverSampling Temp: 000:skip, 001:x1, 010:x2, 011:x4, 100:x8, 101:x16
     uint8_t osrs_p = 0b101;     //[bit4:2]OverSampling Press: 000:skip, 001:x1, 010:x2, 011:x4, 100:x8, 101:x16
     uint8_t mode = 0b11;        //[bit1:0]mode: 00:Sleep, 01:ForceMode, 11:NormalMode
@@ -207,7 +207,7 @@ bool BME280_Sleep(void)
 
 bool BME280_TrimRead(void)
 {
-    //•â³’l‚Ì“Ç‚İo‚µ
+    //è£œæ­£å€¤ã®èª­ã¿å‡ºã—
     uint8_t     i2cRxData[24];
             
     if (i2c1_ReadDataBlock(BME280_ID, TRIM_PARA_ADD1, i2cRxData, 24))
@@ -258,7 +258,7 @@ bool BME280_TrimRead(void)
 
 uint8_t BME280_ReadoutSM(void)
 {
-    //“Ç‚İo‚µ‚Æ•\¦
+    //èª­ã¿å‡ºã—ã¨è¡¨ç¤º
     //ret: status
     
 #define DEBUG280_2_no    
@@ -282,7 +282,7 @@ uint8_t BME280_ReadoutSM(void)
         case BME_SM_IDLE:
             
         case BME_SM_READ:
-            //ƒf[ƒ^“Ç‚İ‚İ
+            //ãƒ‡ãƒ¼ã‚¿èª­ã¿è¾¼ã¿
             if (BME280 == bmeFlag){
                 rxLen = 8;
             }else{
@@ -296,8 +296,8 @@ uint8_t BME280_ReadoutSM(void)
             }
             //printf("OK\n");
             
-            //‹Cˆ³@‹C‰·@¼“x@‚Ì‡
-            Pres32AdcData = ((uint32_t)i2cRxData[0] << 12) | ((uint16_t)i2cRxData[1] << 4) | (i2cRxData[2] >> 4);    //Œ^‚ğ‚Â‚¯‚Ä‚¨‚©‚È‚¢‚ÆAƒrƒbƒgƒVƒtƒg‚µ‚½Û‚É‚¿‚å‚ñ‚¬‚ê‚Ä‚¢‚é
+            //æ°—åœ§ã€€æ°—æ¸©ã€€æ¹¿åº¦ã€€ã®é †
+            Pres32AdcData = ((uint32_t)i2cRxData[0] << 12) | ((uint16_t)i2cRxData[1] << 4) | (i2cRxData[2] >> 4);    //å‹ã‚’ã¤ã‘ã¦ãŠã‹ãªã„ã¨ã€ãƒ“ãƒƒãƒˆã‚·ãƒ•ãƒˆã—ãŸéš›ã«ã¡ã‚‡ã‚“ãã‚Œã¦ã„ã‚‹
             Temp32AdcData = ((uint32_t)i2cRxData[3] << 12) | ((uint16_t)i2cRxData[4] << 4) | (i2cRxData[5] >> 4);
             if (BME280 == bmeFlag)
             {
@@ -307,7 +307,7 @@ uint8_t BME280_ReadoutSM(void)
             break;
             
         case BME_SM_TEMP:
-            //‰·“x‚ÌŒvZ
+            //æ¸©åº¦ã®è¨ˆç®—
             TempS32x100 = BME280_CompensateT((int32_t)Temp32AdcData);
             // x0.01deg -40~85deg (-4000~0~8500 = 0xf060~0xffff,0x0~0x2134)
             air_temp_degree_c = (float)TempS32x100 / 100;
@@ -319,7 +319,7 @@ uint8_t BME280_ReadoutSM(void)
             break;
             
         case BME_SM_PRESS:
-            //‹Cˆ³‚ÌŒvZ
+            //æ°—åœ§ã®è¨ˆç®—
             PresU32x100 = BME280_CompensateP((int32_t)Pres32AdcData);
             // x0.01hPa 300~1100hPa (0~110000 = 0x00~0x1adb0)
 #ifdef DEBUG280_2
@@ -329,7 +329,7 @@ uint8_t BME280_ReadoutSM(void)
             break;
             
         case BME_SM_HUMID:
-            //¼“x‚ÌŒvZ
+            //æ¹¿åº¦ã®è¨ˆç®—
             if (BME280 == bmeFlag)
             {
                 HumiU32x1024 = BME280_CompensateH((int32_t)Humi32AdcData);
@@ -364,7 +364,7 @@ uint8_t BME280_ReadoutSM(void)
 
 int32_t BME280_CompensateT(int32_t adc_T)
 {
-    //‰·“x•â³ŒvZ
+    //æ¸©åº¦è£œæ­£è¨ˆç®—
     //"5123" = 51.23 deg C
     int32_t     var1, var2, T;
     
@@ -374,7 +374,7 @@ int32_t BME280_CompensateT(int32_t adc_T)
     T = (t_fine * 5 + 128) >> 8;
     return T;
 
-/*  ”{¸“x•‚“®¬”“_ŒvZ
+/*  å€ç²¾åº¦æµ®å‹•å°æ•°ç‚¹è¨ˆç®—
     double var1, var2, T; 
     var1 = (((double)adc_T) / 16384.0 - ((double)dig_T1) / 1024.0) * ((double)dig_T2);
     var2 = ((((double)adc_T) / 131072.0 - ((double)dig_T1) / 8192.0) * (((double)adc_T) / 131072.0 - ((double) dig_T1) / 8192.0)) * ((double)dig_T3);
@@ -387,7 +387,7 @@ int32_t BME280_CompensateT(int32_t adc_T)
 
 uint32_t BME280_CompensateP(int32_t adc_P)
 {
-    //‹Cˆ³‚Ì•â³ŒvZ (t_fine‚ª•K—v)
+    //æ°—åœ§ã®è£œæ­£è¨ˆç®— (t_fineãŒå¿…è¦)
     //"96386" = 963.86hPa
     int32_t     var1, var2;
     uint32_t    p;
@@ -399,7 +399,7 @@ uint32_t BME280_CompensateP(int32_t adc_P)
     var1 = (((dig_P3 * (((var1 >> 2) * (var1 >> 2)) >> 13)) >> 3) + ((((int32_t)dig_P2) * var1) >> 1)) >> 18;
     var1 = ((((32768 + var1)) * ((int32_t)dig_P1)) >> 15);
     if (var1 == 0){
-        //0‚ÅŠ„‚é‚±‚Æ‚É‚È‚Á‚½ê‡ ƒGƒ‰[
+        //0ã§å‰²ã‚‹ã“ã¨ã«ãªã£ãŸå ´åˆ ã‚¨ãƒ©ãƒ¼
         return 000000;
     }    
     p = (((uint32_t)(((int32_t)1048576) - adc_P) - (uint32_t)(var2 >> 12))) * 3125;       //user
@@ -418,7 +418,7 @@ uint32_t BME280_CompensateP(int32_t adc_P)
 
 uint32_t BME280_CompensateH(int32_t adc_H)
 {
-    //¼“x‚Ì•â³ŒvZ (t_fine‚ª•K—v)
+    //æ¹¿åº¦ã®è£œæ­£è¨ˆç®— (t_fineãŒå¿…è¦)
     //"47445" = 47445/1024 = 46.333%RH
     int32_t     v_x1;
     
@@ -429,7 +429,7 @@ uint32_t BME280_CompensateH(int32_t adc_H)
               ((int32_t) dig_H2) + 8192) >> 14));
    v_x1 = (v_x1 - (((((v_x1 >> 15) * (v_x1 >> 15)) >> 7) * ((int32_t)dig_H1)) >> 4));
    
-   // [(ğŒ)? a : b]‰‰Zq‚ÍƒRƒ“ƒpƒCƒ‹‚³‚ê‚È‚¢‚æ‚¤‚È‚Ì‚Åif•¶‚É“WŠJ
+   // [(æ¡ä»¶)? a : b]æ¼”ç®—å­ã¯ã‚³ãƒ³ãƒ‘ã‚¤ãƒ«ã•ã‚Œãªã„ã‚ˆã†ãªã®ã§ifæ–‡ã«å±•é–‹
    //v_x1 = (v_x1 < 0 ? 0 : v_x1);
    if (v_x1 < 0)
    {

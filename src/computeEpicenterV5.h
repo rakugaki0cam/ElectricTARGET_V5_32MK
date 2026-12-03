@@ -1,11 +1,11 @@
 /*
  * computeEpicenterv5.h
  * 
- * À•W‚ÌŒvZ
+ * åº§æ¨™ã®è¨ˆç®—
  * 
- *  2022.03.24@calc_locate.h‚æ‚è
+ *  2022.03.24ã€€calc_locate.hã‚ˆã‚Š
  * 
- *  2024.01.05 V5 ƒZƒ“ƒT[5ŒÂ
+ *  2024.01.05 V5 ã‚»ãƒ³ã‚µãƒ¼5å€‹
  *  
  */
 
@@ -16,22 +16,22 @@
 
 
 //GLOBAL
-//ŒvZƒpƒ^[ƒ“”
-#define     NUM_CAL         10      //ƒZƒ“ƒT[5ŒÂ‚©‚ç3ŒÂ‘I‚Ôƒpƒ^[ƒ“‚Ì” 10    5C3 = 5x4x3 / 3x2x1
-#define     NUM_GROUP       5       //ƒZƒ“ƒT[4ŒÂ‚Å‚Ì‚Î‚ç‚Â‚«‚ğŒ©‚éƒOƒ‹[ƒv”@
+//è¨ˆç®—ãƒ‘ã‚¿ãƒ¼ãƒ³æ•°
+#define     NUM_CAL         10      //ã‚»ãƒ³ã‚µãƒ¼5å€‹ã‹ã‚‰3å€‹é¸ã¶ãƒ‘ã‚¿ãƒ¼ãƒ³ã®æ•° 10    5C3 = 5x4x3 / 3x2x1
+#define     NUM_GROUP       5       //ã‚»ãƒ³ã‚µãƒ¼4å€‹ã§ã®ã°ã‚‰ã¤ãã‚’è¦‹ã‚‹ã‚°ãƒ«ãƒ¼ãƒ—æ•°ã€€
 
 
-//ƒZƒ“ƒT[ƒXƒe[ƒ^ƒX
+//ã‚»ãƒ³ã‚µãƒ¼ã‚¹ãƒ†ãƒ¼ã‚¿ã‚¹
 typedef enum 
 {
     SENSOR_STATUS_OK,       //OK
-    SENSOR_STATUS_INVALID,  //ƒf[ƒ^–³Œø     
-    SENSOR_STATUS_ERROR,    //ƒGƒ‰[  
+    SENSOR_STATUS_INVALID,  //ãƒ‡ãƒ¼ã‚¿ç„¡åŠ¹     
+    SENSOR_STATUS_ERROR,    //ã‚¨ãƒ©ãƒ¼  
     SENSOR_STAT_SOURCE_NUM
 } sensor_stat_sor_t;
 
 
-//‘ª’èƒXƒe[ƒ^ƒX
+//æ¸¬å®šã‚¹ãƒ†ãƒ¼ã‚¿ã‚¹
 typedef enum 
 {
     MEASURE_STATUS_OK,
@@ -41,82 +41,82 @@ typedef enum
 } meas_stat_sor_t;
 
 
-//ƒZƒ“ƒTî•ñ‚Æ‘ª’è’l
+//ã‚»ãƒ³ã‚µæƒ…å ±ã¨æ¸¬å®šå€¤
 typedef struct 
 {
-    uint8_t             sensor_num;         //ƒZƒ“ƒT”Ô†
-    uint8_t             input_order;        //ƒZƒ“ƒTƒf[ƒ^“ü—Í‡ˆÊ 0~4EEEEEEEEEEEEEEEE
-    float               sensor_x_mm;        //ƒZƒ“ƒTÀ•W
+    uint8_t             sensor_num;         //ã‚»ãƒ³ã‚µç•ªå·
+    uint8_t             input_order;        //ã‚»ãƒ³ã‚µãƒ‡ãƒ¼ã‚¿å…¥åŠ›é †ä½ 0~4ãƒ»ãƒ»ãƒ»ãƒ»ãƒ»ãƒ»ãƒ»ãƒ»ãƒ»ãƒ»ãƒ»ãƒ»ãƒ»ãƒ»ãƒ»ãƒ»
+    float               sensor_x_mm;        //ã‚»ãƒ³ã‚µåº§æ¨™
     float               sensor_y_mm;
     float               sensor_z_mm;
-    uint32_t            timer_cnt;          //ƒ^ƒCƒ}‘ª’è’l
-    uint32_t            delay_cnt;          //ƒ^ƒCƒ}·’l
-    float               delay_time_usec;    //“’BŠÔ·‘ª’è’l
-    float               comp_delay_usec;    //ƒRƒ“ƒpƒŒ[ƒ^‰“š’x‚êŠÔ(„’è)
-    float               d_time_corr_usec;   //“’BŠÔ·•â³Œã
-    float               distance_mm;        //‹——£·
-    sensor_stat_sor_t   status;             //ó‘Ô
+    uint32_t            timer_cnt;          //ã‚¿ã‚¤ãƒæ¸¬å®šå€¤
+    uint32_t            delay_cnt;          //ã‚¿ã‚¤ãƒå·®å€¤
+    float               delay_time_usec;    //åˆ°é”æ™‚é–“å·®æ¸¬å®šå€¤
+    float               comp_delay_usec;    //ã‚³ãƒ³ãƒ‘ãƒ¬ãƒ¼ã‚¿å¿œç­”é…ã‚Œæ™‚é–“(æ¨å®š)
+    float               d_time_corr_usec;   //åˆ°é”æ™‚é–“å·®è£œæ­£å¾Œ
+    float               distance_mm;        //è·é›¢å·®
+    sensor_stat_sor_t   status;             //çŠ¶æ…‹
 } sensor_data_t;
 
 
-//ŒvZƒXƒe[ƒ^ƒX
+//è¨ˆç®—ã‚¹ãƒ†ãƒ¼ã‚¿ã‚¹
 typedef enum 
 {
     //
     CALC_STATUS_OK,
-    CALC_STATUS_NOT_ENOUGH,     //‘ª’è’l”•s‘«
-    CALC_STATUS_ERROR,          //‚±‚±‚Ü‚Åmeas_stat_sor_t‚Æ“¯‚¶
+    CALC_STATUS_NOT_ENOUGH,     //æ¸¬å®šå€¤æ•°ä¸è¶³
+    CALC_STATUS_ERROR,          //ã“ã“ã¾ã§meas_stat_sor_tã¨åŒã˜
     //        
-    CALC_STATUS_CAL_ERROR,      //ŒvZƒGƒ‰[‚ ‚è
-    CALC_STATUS_E_ZERO,         //•ª•êe=0
-    CALC_STATUS_QUAD_F,         //‰ğ‚ÌŒö®‚ÌğŒƒGƒ‰[
-    CALC_STATUS_R0_UNDER0,      //r0‚ª•‰
-    CALC_STATUS_X0_INVALID,     //x0‚ª”ÍˆÍŠO
+    CALC_STATUS_CAL_ERROR,      //è¨ˆç®—ã‚¨ãƒ©ãƒ¼ã‚ã‚Š
+    CALC_STATUS_E_ZERO,         //åˆ†æ¯e=0
+    CALC_STATUS_QUAD_F,         //è§£ã®å…¬å¼ã®æ¡ä»¶ã‚¨ãƒ©ãƒ¼
+    CALC_STATUS_R0_UNDER0,      //r0ãŒè² 
+    CALC_STATUS_X0_INVALID,     //x0ãŒç¯„å›²å¤–
     //       
-    CALC_STATUS_X0_ERR,         //‰ğx0‚ª”ÍˆÍŠO
-    CALC_STATUS_Y0_ERR,         //‰ğy0‚ª”ÍˆÍŠO
-    CALC_STATUS_R0_ERR,         //‰ğr0‚ª”ÍˆÍŠO
+    CALC_STATUS_X0_ERR,         //è§£x0ãŒç¯„å›²å¤–
+    CALC_STATUS_Y0_ERR,         //è§£y0ãŒç¯„å›²å¤–
+    CALC_STATUS_R0_ERR,         //è§£r0ãŒç¯„å›²å¤–
     //        
-    CALC_STATUS_AVERAGE_ERR,    //•½‹Ï’l‚ª•s‰Â
-    CALC_STATUS_DEV_OVER,       //•Î·‚ª‘å
+    CALC_STATUS_AVERAGE_ERR,    //å¹³å‡å€¤ãŒä¸å¯
+    CALC_STATUS_DEV_OVER,       //åå·®ãŒå¤§
     //
     CALC_STATUS_SOURCE_NUM
 } calc_stat_sor_t;
 
 
-//’…’eˆÊ’uŒvZŒ‹‰Ê
+//ç€å¼¾ä½ç½®è¨ˆç®—çµæœ
 typedef struct 
 {
-    uint16_t        pattern;            //ƒZƒ“ƒT‘I‘ğƒpƒ^[ƒ“ \i@ŠeŒ…‚ªƒZƒ“ƒT”Ô†
-    float           impact_pos_x_mm;    //’…’eÀ•W
+    uint16_t        pattern;            //ã‚»ãƒ³ã‚µé¸æŠãƒ‘ã‚¿ãƒ¼ãƒ³ åé€²ã€€å„æ¡ãŒã‚»ãƒ³ã‚µç•ªå·
+    float           impact_pos_x_mm;    //ç€å¼¾åº§æ¨™
     float           impact_pos_y_mm;
-    float           radius0_mm;         //’…’e“_‚©‚çÅ‰‚ÌƒZƒ“ƒT‚Ü‚Å‚Ì‹——£
-    float           delay_time0_msec;   //’…’e“_‚©‚çÅ‰‚ÌƒZƒ“ƒTƒIƒ“‚Ü‚Å‚ÌŠÔ
-    calc_stat_sor_t status;             //ó‘Ô
+    float           radius0_mm;         //ç€å¼¾ç‚¹ã‹ã‚‰æœ€åˆã®ã‚»ãƒ³ã‚µã¾ã§ã®è·é›¢
+    float           delay_time0_msec;   //ç€å¼¾ç‚¹ã‹ã‚‰æœ€åˆã®ã‚»ãƒ³ã‚µã‚ªãƒ³ã¾ã§ã®æ™‚é–“
+    calc_stat_sor_t status;             //çŠ¶æ…‹
 } impact_result_t;
 
-extern impact_result_t  calcValue[];    //À•W‚ÌŒvZ
-extern impact_result_t  calcResult;     //À•W‚ÌŒvZ‚ÌÅIŒ‹‰Ê
+extern impact_result_t  calcValue[];    //åº§æ¨™ã®è¨ˆç®—
+extern impact_result_t  calcResult;     //åº§æ¨™ã®è¨ˆç®—ã®æœ€çµ‚çµæœ
 
 
-//ƒOƒ‹[ƒv–ˆ‚Ì•ªU‚ÌŒvZ
+//ã‚°ãƒ«ãƒ¼ãƒ—æ¯ã®åˆ†æ•£ã®è¨ˆç®—
 typedef struct 
 {
-    uint16_t        pattern;            //ƒZƒ“ƒT‘I‘ğƒpƒ^[ƒ“ \i@ŠeŒ…‚ªƒZƒ“ƒT”Ô†
-    uint8_t         sample_n;           //•½‹ÏƒTƒ“ƒvƒ‹”
+    uint16_t        pattern;            //ã‚»ãƒ³ã‚µé¸æŠãƒ‘ã‚¿ãƒ¼ãƒ³ åé€²ã€€å„æ¡ãŒã‚»ãƒ³ã‚µç•ªå·
+    uint8_t         sample_n;           //å¹³å‡ã‚µãƒ³ãƒ—ãƒ«æ•°
     float           average_pos_x_mm;
     float           average_pos_y_mm;
     float           average_radius0_mm;
-    float           dist1_mm2;          //•Î· ‹——£‚Ì2æ dx^2+dy^2
+    float           dist1_mm2;          //åå·® è·é›¢ã®2ä¹— dx^2+dy^2
     float           dist2_mm2;
     float           dist3_mm2;
     float           dist4_mm2;
-    float           variance;           //•Î·‚Ì‘˜a‚Ì•½‹Ï@=@•ªU(ƒĞ^2’l)
-    uint8_t         order;              //‚Î‚ç‚Â‚«‚Ì‡ˆÊ
+    float           variance;           //åå·®ã®ç·å’Œã®å¹³å‡ã€€=ã€€åˆ†æ•£(Ïƒ^2å€¤)
+    uint8_t         order;              //ã°ã‚‰ã¤ãã®é †ä½
     calc_stat_sor_t status;
 } result_ave_t;
 
-extern result_ave_t     vari5Groupe[];    //Œ‹‰Ê”»’è—p‚Î‚ç‚Â‚«‚ÌŒvZ
+extern result_ave_t     vari5Groupe[];    //çµæœåˆ¤å®šç”¨ã°ã‚‰ã¤ãã®è¨ˆç®—
 
 
 

@@ -5,8 +5,8 @@
  * Revision history: 
  * 2024.01.02 
  * 
- * Harmony‚ÌI2C‚Íƒmƒ“ƒuƒƒbƒLƒ“ƒO‚ÈƒXƒe[ƒgƒ}ƒVƒ“‚É‚æ‚éˆ—‚È‚Ì‚Å
- * ˆ—Š®—¹‚Ü‚Å‘Ò‚ÂƒuƒƒbƒLƒ“ƒOˆ—‚ÌƒTƒuƒ‹[ƒ`ƒ“‚Æ‚µ‚½B
+ * Harmonyã®I2Cã¯ãƒãƒ³ãƒ–ãƒ­ãƒƒã‚­ãƒ³ã‚°ãªã‚¹ãƒ†ãƒ¼ãƒˆãƒã‚·ãƒ³ã«ã‚ˆã‚‹å‡¦ç†ãªã®ã§
+ * å‡¦ç†å®Œäº†ã¾ã§å¾…ã¤ãƒ–ãƒ­ãƒƒã‚­ãƒ³ã‚°å‡¦ç†ã®ã‚µãƒ–ãƒ«ãƒ¼ãƒãƒ³ã¨ã—ãŸã€‚
  * 
  */
 
@@ -29,7 +29,7 @@ void    MyI2CCallback(uintptr_t context)
 
 bool    i2c1_Write1byteRegister(uint8_t i2cId, uint8_t reg, uint8_t data)
 {
-    //ƒŒƒWƒXƒ^‚Éƒf[ƒ^‚ğ1ƒoƒCƒg‘‚«‚Ş
+    //ãƒ¬ã‚¸ã‚¹ã‚¿ã«ãƒ‡ãƒ¼ã‚¿ã‚’1ãƒã‚¤ãƒˆæ›¸ãè¾¼ã‚€
     //i2cId: I2C device ID (7bit)
     //reg:  register address
     //ret val: 0:OK,1:error
@@ -66,7 +66,7 @@ bool    i2c1_Write1byteRegister(uint8_t i2cId, uint8_t reg, uint8_t data)
 
 bool    i2c1_WriteDataBlock(uint8_t i2cId, uint8_t reg, uint8_t* tmp, uint8_t len)
 {
-    //ƒŒƒWƒXƒ^‚Ìƒf[ƒ^‚ğ‚Â‚Ã‚¯‚Ä‘‚«‚Ş
+    //ãƒ¬ã‚¸ã‚¹ã‚¿ã®ãƒ‡ãƒ¼ã‚¿ã‚’ã¤ã¥ã‘ã¦æ›¸ãè¾¼ã‚€
     //i2cId: I2C device ID (7bit)
     //reg:  register address
     //tmp:  data arrey
@@ -114,7 +114,7 @@ bool    i2c1_WriteDataBlock(uint8_t i2cId, uint8_t reg, uint8_t* tmp, uint8_t le
 
 bool    i2c1_Read1byteRegister(uint8_t i2cId, uint8_t reg, uint8_t* rxData)
 {
-    //ƒŒƒWƒXƒ^‚Ìƒf[ƒ^‚ğ1ƒoƒCƒg“Ç‚İo‚·
+    //ãƒ¬ã‚¸ã‚¹ã‚¿ã®ãƒ‡ãƒ¼ã‚¿ã‚’1ãƒã‚¤ãƒˆèª­ã¿å‡ºã™
     //i2cId: I2C device ID (7bit)
     //reg:  register address
     //ret val: 0:OK,1:error
@@ -152,7 +152,7 @@ bool    i2c1_Read1byteRegister(uint8_t i2cId, uint8_t reg, uint8_t* rxData)
 
 bool    i2c1_ReadDataBlock(uint8_t i2cId, uint8_t reg, uint8_t* rxData, uint8_t len)
 {
-    //ƒŒƒWƒXƒ^‚Ìƒf[ƒ^‚ğ‚Â‚Ã‚¯‚Ä“Ç‚İo‚·
+    //ãƒ¬ã‚¸ã‚¹ã‚¿ã®ãƒ‡ãƒ¼ã‚¿ã‚’ã¤ã¥ã‘ã¦èª­ã¿å‡ºã™
     //i2cId: I2C device ID (7bit)
     //reg:  register address
     //rxData:  data
@@ -199,11 +199,11 @@ bool    i2c1_ReadDataBlock(uint8_t i2cId, uint8_t reg, uint8_t* rxData, uint8_t 
 
 
 //PCF8574
-//ƒŒƒWƒXƒ^‚Íˆê‚Â‚Ì‚İ‚È‚Ì‚ÅƒŒƒWƒXƒ^ƒAƒhƒŒƒX‚ª‚È‚¢
+//ãƒ¬ã‚¸ã‚¹ã‚¿ã¯ä¸€ã¤ã®ã¿ãªã®ã§ãƒ¬ã‚¸ã‚¹ã‚¿ã‚¢ãƒ‰ãƒ¬ã‚¹ãŒãªã„
 
 bool    i2c1_WriteRegister(uint8_t i2cId, uint8_t portReg)
 {
-    //ƒŒƒWƒXƒ^‘‚«‚İ‚È‚µ
+    //ãƒ¬ã‚¸ã‚¹ã‚¿æ›¸ãè¾¼ã¿ãªã—
     //port Write
 #define DEBUGPCF8574_1_no
     
@@ -236,10 +236,10 @@ bool    i2c1_WriteRegister(uint8_t i2cId, uint8_t portReg)
 }
 
 
-//ƒŒƒWƒXƒ^‘‚«‚İ‚È‚µ
+//ãƒ¬ã‚¸ã‚¹ã‚¿æ›¸ãè¾¼ã¿ãªã—
 bool    i2c1_ReadRegister(uint8_t i2cId, uint8_t* rxData)
 {
-    //ƒŒƒWƒXƒ^‘‚«‚İ‚È‚µ
+    //ãƒ¬ã‚¸ã‚¹ã‚¿æ›¸ãè¾¼ã¿ãªã—
     //port Read
     //ret   rxData
 #define DEBUGPCF8574A_2_no
@@ -274,9 +274,9 @@ bool    i2c1_ReadRegister(uint8_t i2cId, uint8_t* rxData)
 //ESP32slave
 bool    i2c1_ESP32ReadDataBlock(uint8_t i2cId, uint8_t reg, uint8_t* rxData, uint8_t len)
 {
-    //ƒŒƒWƒXƒ^‚Ìƒf[ƒ^‚ğ‚Â‚Ã‚¯‚Ä“Ç‚İo‚·
-    //**** ESP32ƒXƒŒ[ƒuŒü‚¯ *****
-    //     WriteRead‚¾‚ÆÅ‰‚ÌƒŒƒWƒXƒ^‚ªæ‚è‚ß‚È‚¢‚æ‚¤‚È‚Ì‚Å
+    //ãƒ¬ã‚¸ã‚¹ã‚¿ã®ãƒ‡ãƒ¼ã‚¿ã‚’ã¤ã¥ã‘ã¦èª­ã¿å‡ºã™
+    //**** ESP32ã‚¹ãƒ¬ãƒ¼ãƒ–å‘ã‘ *****
+    //     WriteReadã ã¨æœ€åˆã®ãƒ¬ã‚¸ã‚¹ã‚¿ãŒå–ã‚Šè¾¼ã‚ãªã„ã‚ˆã†ãªã®ã§
     //i2cId: I2C device ID (7bit)
     //reg:  register address
     //rxData:  data
@@ -310,7 +310,7 @@ bool    i2c1_ESP32ReadDataBlock(uint8_t i2cId, uint8_t reg, uint8_t* rxData, uin
         //printf("error!\n");
         return ERROR;
     }
-    //ˆê“xI—¹BŠÔ‚ÉƒXƒgƒbƒvƒRƒ“ƒfƒBƒVƒ‡ƒ“‚ª“ü‚éB    
+    //ä¸€åº¦çµ‚äº†ã€‚é–“ã«ã‚¹ãƒˆãƒƒãƒ—ã‚³ãƒ³ãƒ‡ã‚£ã‚·ãƒ§ãƒ³ãŒå…¥ã‚‹ã€‚    
     if (i2c1_BusCheck())
     {
         printf("I2C bus error!\n");
@@ -363,9 +363,9 @@ bool    i2c1_BusCheck(void)
 
 bool    i2c1_Wait(void)
 {
-    //i2c1 ƒmƒ“ƒuƒƒbƒN‚ÌƒXƒe[ƒgƒ}ƒVƒ“‚Ìˆ—‚ªI—¹‚·‚é‚Ì‚ğ‘Ò‚Â
-    // ˆ—Š®—¹‚ÅƒR[ƒ‹ƒoƒbƒN‚ÖŠ„‚è‚İ‚ª“ü‚é -> i2cComplete ‚ªtrue‚É‚È‚é
-    //•Ô‚è’l 0:OK, 1:error or time over
+    //i2c1 ãƒãƒ³ãƒ–ãƒ­ãƒƒã‚¯ã®ã‚¹ãƒ†ãƒ¼ãƒˆãƒã‚·ãƒ³ã®å‡¦ç†ãŒçµ‚äº†ã™ã‚‹ã®ã‚’å¾…ã¤
+    // å‡¦ç†å®Œäº†ã§ã‚³ãƒ¼ãƒ«ãƒãƒƒã‚¯ã¸å‰²ã‚Šè¾¼ã¿ãŒå…¥ã‚‹ -> i2cComplete ãŒtrueã«ãªã‚‹
+    //è¿”ã‚Šå€¤ 0:OK, 1:error or time over
 #define DEBUGI2C6_no
     
     uint16_t    cnt = 40000;
@@ -392,7 +392,7 @@ bool    i2c1_Wait(void)
     //report 0:normal error check
     //ret val 0:OK, 1:error
      
-    static uint32_t i2cErrCnt = 0;      //ƒGƒ‰[‘”ƒJƒEƒ“ƒg
+    static uint32_t i2cErrCnt = 0;      //ã‚¨ãƒ©ãƒ¼ç·æ•°ã‚«ã‚¦ãƒ³ãƒˆ
     static uint16_t nackErrCnt = 0;
     static uint16_t busErrCnt = 0;
     
@@ -428,7 +428,7 @@ bool    i2c1_Wait(void)
             printf("I2C_ERROR_BUS_COLLISION\n");
             break;
     }
-    I2C1_TransferAbort();       //•K—v‚İ‚½‚¢
+    I2C1_TransferAbort();       //å¿…è¦ã¿ãŸã„
     
     return ERROR;
 }

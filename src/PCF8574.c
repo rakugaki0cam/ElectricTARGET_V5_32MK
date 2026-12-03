@@ -7,7 +7,7 @@
  * 
  * Revision history: 
  * 2024.01.14   
- * 2026.08.11 input‚ğ’Ç‰Á
+ * 2026.08.11 inputã‚’è¿½åŠ 
  * 
  * 
  */
@@ -15,9 +15,9 @@
 
 
 #define     PCF8574_ID      0x20        //0x20~0x27
-//ƒŒƒWƒXƒ^‚Í1‚Â‚¾‚¯‚È‚Ì‚ÅAƒAƒhƒŒƒX‚Í–³‚¢
+//ãƒ¬ã‚¸ã‚¹ã‚¿ã¯1ã¤ã ã‘ãªã®ã§ã€ã‚¢ãƒ‰ãƒ¬ã‚¹ã¯ç„¡ã„
 
-#define     IO_SETTING      0b11100000  //“ü—Íƒ|[ƒg:1‚ğ‘(100uA‚Ìƒvƒ‹ƒAƒbƒv‚ª—LŒø‚É‚È‚é)
+#define     IO_SETTING      0b11100000  //å…¥åŠ›ãƒãƒ¼ãƒˆ:1ã‚’æ›¸è¾¼(100uAã®ãƒ—ãƒ«ã‚¢ãƒƒãƒ—ãŒæœ‰åŠ¹ã«ãªã‚‹)
 
 
 bool    PCF8574_Init(void)
@@ -33,7 +33,7 @@ bool    PCF8574_Init(void)
         printf("error!\n");
         return ERROR;
     }
-    ledLightOn(LED_BLUE | LED_YELLOW | LED_PINK); //LED‘S“”
+    ledLightOn(LED_BLUE | LED_YELLOW | LED_PINK); //LEDå…¨ç¯
     printf("OK\n");
     
     return OK;
@@ -43,13 +43,13 @@ bool    PCF8574_Init(void)
 //
 void    ledLightOn(uint8_t color)
 {
-    //LED‚ğƒIƒ“
-    //•¡”ˆê“x‚É‚â‚è‚½‚¢‚Íor‚Å•À‚×‚é
+    //LEDã‚’ã‚ªãƒ³
+    //è¤‡æ•°ä¸€åº¦ã«ã‚„ã‚ŠãŸã„æ™‚ã¯orã§ä¸¦ã¹ã‚‹
     uint8_t err;
             
     if (NO_OUTPUT == color)
     {
-        //‰½‚àƒIƒ“‚µ‚È‚¢
+        //ä½•ã‚‚ã‚ªãƒ³ã—ãªã„æ™‚
         return;
     }
     uint8_t currentRegister = 0;
@@ -70,12 +70,12 @@ void    ledLightOn(uint8_t color)
 
 void    ledLightOff(uint8_t color)
 {
-    //LED‚ğƒIƒt
+    //LEDã‚’ã‚ªãƒ•
     uint8_t err;
     
     if (NO_OUTPUT == color)
     {
-        //‰½‚àƒIƒt‚µ‚È‚¢
+        //ä½•ã‚‚ã‚ªãƒ•ã—ãªã„æ™‚
         return;
     }
     uint8_t currentRegister = 0;
@@ -85,7 +85,7 @@ void    ledLightOff(uint8_t color)
       printf("I2C read error(%d)!\n", err);
       return;
     }
-    uint8_t tmpRegister = (currentRegister & (uint8_t)(~color)) | IO_SETTING;   //~ƒrƒbƒg”½“] ~‰‰Z32ƒrƒbƒg‚ÉŠg’£‚³‚ê‚é‚Æ‚Ü‚¸‚¢ê‡‚ª‚ ‚é‚Ì‚ÅAƒLƒƒƒXƒg‚·‚é
+    uint8_t tmpRegister = (currentRegister & (uint8_t)(~color)) | IO_SETTING;   //~ãƒ“ãƒƒãƒˆåè»¢ ~æ¼”ç®—æ™‚32ãƒ“ãƒƒãƒˆã«æ‹¡å¼µã•ã‚Œã‚‹ã¨ã¾ãšã„å ´åˆãŒã‚ã‚‹ã®ã§ã€ã‚­ãƒ£ã‚¹ãƒˆã™ã‚‹
     err = i2c1_WriteRegister(PCF8574_ID, tmpRegister);
     if (err)
     {
@@ -96,7 +96,7 @@ void    ledLightOff(uint8_t color)
 
 //input
 uint8_t readInputRejister(void)
-{   //ƒŒƒWƒXƒ^‚ğ“Ç‚İæ‚è
+{   //ãƒ¬ã‚¸ã‚¹ã‚¿ã‚’èª­ã¿å–ã‚Š
     uint8_t d = 0xff;
     static uint8_t lastSwState = IO_SETTING; 
 
@@ -104,12 +104,12 @@ uint8_t readInputRejister(void)
     if (err)
     {
         printf("I2C read error(%d)!\n", err);
-        return lastSwState; //‘O‰ñ’l‚ğ•Ô‚·
+        return lastSwState; //å‰å›å€¤ã‚’è¿”ã™
     }
 
-    uint8_t currentSwState = d & IO_SETTING;//“ü—Íƒsƒ“‚¾‚¯‚ğ”²‚«o‚µ
+    uint8_t currentSwState = d & IO_SETTING;//å…¥åŠ›ãƒ”ãƒ³ã ã‘ã‚’æŠœãå‡ºã—
     if (currentSwState != lastSwState)
-    { // ƒXƒCƒbƒ`‚Ìó‘Ô‚ª•Ï‚í‚Á‚½‚Æ‚«‚¾‚¯A‰üs‚³‚ê‚ÄãY—í‚ÉƒƒO‚ªo‚é
+    { // ã‚¹ã‚¤ãƒƒãƒã®çŠ¶æ…‹ãŒå¤‰ã‚ã£ãŸã¨ãã ã‘ã€æ”¹è¡Œã•ã‚Œã¦ç¶ºéº—ã«ãƒ­ã‚°ãŒå‡ºã‚‹
         printf("SW changed - 0x%02x (Raw:0x%02x)\n", currentSwState, d);
         lastSwState = currentSwState;
     }
@@ -118,16 +118,16 @@ uint8_t readInputRejister(void)
 
 
 bool switchStatus(uint8_t currentRegister,uint8_t swName)
-{   //ƒXƒCƒbƒ`“ü—Í‚ÌŒŸo
-    //ƒXƒCƒbƒ`‚Íƒvƒ‹ƒAƒbƒvÚ‘±BƒXƒCƒbƒ`ƒIƒ“‚Åƒf[ƒ^‚ÍL‚É‚È‚é
-    //–ß‚è’l‚ÍƒXƒCƒbƒ`ƒIƒ“‚ÅHAƒIƒt‚ÅLB
+{   //ã‚¹ã‚¤ãƒƒãƒå…¥åŠ›ã®æ¤œå‡º
+    //ã‚¹ã‚¤ãƒƒãƒã¯ãƒ—ãƒ«ã‚¢ãƒƒãƒ—æ¥ç¶šã€‚ã‚¹ã‚¤ãƒƒãƒã‚ªãƒ³ã§ãƒ‡ãƒ¼ã‚¿ã¯Lã«ãªã‚‹
+    //æˆ»ã‚Šå€¤ã¯ã‚¹ã‚¤ãƒƒãƒã‚ªãƒ³ã§Hã€ã‚ªãƒ•ã§Lã€‚
     return !(currentRegister & swName);  
 }
 
 
 //---- TEST --------------------------
 void ioExpanderTest(void)
-{ //SW1,2,3‚ÅLEDÂA‰©Aƒsƒ“ƒN“_“”
+{ //SW1,2,3ã§LEDé’ã€é»„ã€ãƒ”ãƒ³ã‚¯ç‚¹ç¯
     printf("SW1....LED BLUE ON\n");
     printf("SW2....LED YELLOW ON\n");
     printf("SW3....LED PINK ON\n");

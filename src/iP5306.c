@@ -2,9 +2,9 @@
  * File:   iP5306.c
  * Comments: PIC32MK-MCJ Harmony
  * 
- * iP5306@ƒŠƒ`ƒEƒ€ƒCƒIƒ“ƒoƒbƒeƒŠ[“dA•ÛŒìA5Vƒu[ƒXƒgo—ÍAƒXƒCƒbƒ`@@I2C
+ * iP5306ã€€ãƒªãƒã‚¦ãƒ ã‚¤ã‚ªãƒ³ãƒãƒƒãƒ†ãƒªå……é›»ã€ä¿è­·ã€5Vãƒ–ãƒ¼ã‚¹ãƒˆå‡ºåŠ›ã€ã‚¹ã‚¤ãƒƒãƒã€€ã€€I2C
  * 
- * ƒƒCƒ“ƒXƒCƒbƒ`AƒXƒŠ[ƒv
+ * ãƒ¡ã‚¤ãƒ³ã‚¹ã‚¤ãƒƒãƒã€ã‚¹ãƒªãƒ¼ãƒ—
  * 
  * BatV - 3.3V convert  I2C
  * 
@@ -38,14 +38,14 @@
 #define REG_READ4           0x78
 
 
-//ƒƒCƒ“ƒXƒCƒbƒ`‰Ÿ‚µó‘Ô
+//ãƒ¡ã‚¤ãƒ³ã‚¹ã‚¤ãƒƒãƒæŠ¼ã—çŠ¶æ…‹
 #define     MAIN_SW_PUSH()    !MAIN_SW_Get()
 
 //Global
 power_saving_mask_t sleepStat = POWERSAVING_NORMAL;
 
 //local
-bool        mainSwFlag = 0;         //ƒƒCƒ“ƒXƒCƒbƒ`Š„
+bool        mainSwFlag = 0;         //ãƒ¡ã‚¤ãƒ³ã‚¹ã‚¤ãƒƒãƒå‰²è¾¼
 
 //***** iP5306 *****************************************************************
 bool ip5306_Init(void)
@@ -57,25 +57,25 @@ bool ip5306_Init(void)
     uint8_t ip5306RxData[3];
     
     //REG_SYS_CTL0                  //default 0x35 -> 0x31
-    uint8_t boost = 0b1;            //[bit5]ƒu[ƒXƒgo—Í     1:‚·‚é, 0:‚µ‚È‚¢   0‚É‚·‚é‚ÆUSB‹‹“d‚µ‚½‚¾‚¯ƒIƒ“
-    uint8_t charge = 0b1;           //[bit4][“d‹@”\        1:—LŒø, 0:–³Œø,
-    uint8_t autoOn = 0b0;           //[bit2]ƒI[ƒgƒIƒ“      1:‚·‚é, 0:‚µ‚È‚¢       ----*
-    uint8_t alwaysBoost = 0b0;      //[bit1]íƒu[ƒXƒg     0:‚µ‚È‚¢, 1:ƒIƒ“[[[’á•‰‰×ƒIƒt‚Å‚ÍHHHH
-    uint8_t pushSwOff = 0b1;        //[bit0]ƒvƒbƒVƒ…SWƒIƒt   1:‰Â, 0:•s‰Â
+    uint8_t boost = 0b1;            //[bit5]ãƒ–ãƒ¼ã‚¹ãƒˆå‡ºåŠ›     1:ã™ã‚‹, 0:ã—ãªã„   0ã«ã™ã‚‹ã¨USBçµ¦é›»ã—ãŸæ™‚ã ã‘ã‚ªãƒ³
+    uint8_t charge = 0b1;           //[bit4]å……é›»æ©Ÿèƒ½        1:æœ‰åŠ¹, 0:ç„¡åŠ¹,
+    uint8_t autoOn = 0b0;           //[bit2]ã‚ªãƒ¼ãƒˆã‚ªãƒ³      1:ã™ã‚‹, 0:ã—ãªã„       ----*
+    uint8_t alwaysBoost = 0b0;      //[bit1]å¸¸æ™‚ãƒ–ãƒ¼ã‚¹ãƒˆ     0:ã—ãªã„, 1:ã‚ªãƒ³ãƒ¼ãƒ¼ãƒ¼ä½è² è·ã‚ªãƒ•ã§ã¯ï¼Ÿï¼Ÿï¼Ÿï¼Ÿ
+    uint8_t pushSwOff = 0b1;        //[bit0]ãƒ—ãƒƒã‚·ãƒ¥SWã‚ªãƒ•   1:å¯, 0:ä¸å¯
     //REG_SYS_CTL1                  //default 0x1D -> 0xD9
-    uint8_t boostLongPush = 0b1;    //[bit7]ƒu[ƒXƒgƒIƒt     0:ƒ_ƒuƒ‹, 1:’·‰Ÿ‚µ     ----*
-    uint8_t leddoubleclick = 0b1;   //[bit6]LEDƒ‰ƒCƒg       0:’·‰Ÿ‚µ, 1:ƒ_ƒuƒ‹‰Ÿ‚µ ----* 
-    uint8_t shortPushOff = 0b0;     //[bit5]’Z‰Ÿ‚µƒIƒt       0:‚µ‚È‚¢, 1:‚·‚é
-    uint8_t usbCutBoost = 0b0;      //[bit2]USB”²ƒu[ƒXƒgo—Í 1:ƒIƒ“, 0:ƒIƒt@ (’.u’â‚µ‚Ä‚µ‚Ü‚¤‚Ì‚Å1:‚É‚µ‚Ä‚àƒ}ƒCƒRƒ“‚Í—‚¿‚é)///////////
-    uint8_t lowVoltage = 0b1;       //[bit0]3VˆÈ‰ºƒIƒt       1:‚·‚é@0:‚»‚Ì‚Ü‚Ü 
+    uint8_t boostLongPush = 0b1;    //[bit7]ãƒ–ãƒ¼ã‚¹ãƒˆã‚ªãƒ•     0:ãƒ€ãƒ–ãƒ«, 1:é•·æŠ¼ã—     ----*
+    uint8_t leddoubleclick = 0b1;   //[bit6]LEDãƒ©ã‚¤ãƒˆ       0:é•·æŠ¼ã—, 1:ãƒ€ãƒ–ãƒ«æŠ¼ã— ----* 
+    uint8_t shortPushOff = 0b0;     //[bit5]çŸ­æŠ¼ã—ã‚ªãƒ•       0:ã—ãªã„, 1:ã™ã‚‹
+    uint8_t usbCutBoost = 0b0;      //[bit2]USBæŠœæ™‚ãƒ–ãƒ¼ã‚¹ãƒˆå‡ºåŠ› 1:ã‚ªãƒ³, 0:ã‚ªãƒ•ã€€ (æ³¨.ç¬åœã—ã¦ã—ã¾ã†ã®ã§1:ã«ã—ã¦ã‚‚ãƒã‚¤ã‚³ãƒ³ã¯è½ã¡ã‚‹)///////////
+    uint8_t lowVoltage = 0b1;       //[bit0]3Vä»¥ä¸‹ã‚ªãƒ•       1:ã™ã‚‹ã€€0:ãã®ã¾ã¾ 
     //REG_SYS_CTL2                  //default 0x64 -> 0x64
-    uint8_t longPushTime = 0b0;     //[bit4]’·‰Ÿ‚µŠÔ @@@@0:2sec, 1:3sec
-    uint8_t autoOffTime = 0b01;     //[bit3:2]ƒI[ƒgƒIƒtŠÔ  01:32sec, 00:8s, 10:16s, 11:64s
+    uint8_t longPushTime = 0b0;     //[bit4]é•·æŠ¼ã—æ™‚é–“ ã€€ã€€ã€€ã€€0:2sec, 1:3sec
+    uint8_t autoOffTime = 0b01;     //[bit3:2]ã‚ªãƒ¼ãƒˆã‚ªãƒ•æ™‚é–“  01:32sec, 00:8s, 10:16s, 11:64s
    
 
-    //ƒfƒtƒHƒ‹ƒg’l‚Ì“Ç‚İo‚µ
+    //ãƒ‡ãƒ•ã‚©ãƒ«ãƒˆå€¤ã®èª­ã¿å‡ºã—
     printf("iP5306 init ");
-    IP5306_I2C_EN_Set();    //I2CƒŒƒxƒ‹ƒRƒ“ƒo[ƒ^[‚ğEnable‚µ‚ÄƒoƒX‚ÉÚ‘±‚·‚éB
+    IP5306_I2C_EN_Set();    //I2Cãƒ¬ãƒ™ãƒ«ã‚³ãƒ³ãƒãƒ¼ã‚¿ãƒ¼ã‚’Enableã—ã¦ãƒã‚¹ã«æ¥ç¶šã™ã‚‹ã€‚
     if (i2c1_ReadDataBlock(IP5306_SLAVE_ID, REG_SYS_CTL0, ip5306RxData, 3))
     {
         printf("error!\n");
@@ -188,10 +188,10 @@ bool ip5306_ReadStatus(uint8_t* data)
 
     if (usbinFlag == 1)
     {
-        //USBÚ‘±
+        //USBæ¥ç¶š
         if (chargeStatus & 0b00001000)
         {
-            //[“dŠ®—¹ -> ƒfƒB[ƒvƒXƒŠ[ƒv
+            //å……é›»å®Œäº† -> ãƒ‡ã‚£ãƒ¼ãƒ—ã‚¹ãƒªãƒ¼ãƒ—
 #ifdef DEBUG5306_2
             printf("Full\n");
 #endif
@@ -208,7 +208,7 @@ bool ip5306_ReadStatus(uint8_t* data)
         }
         else
         {
-            //[“d’†
+            //å……é›»ä¸­
 #ifdef DEBUG5306_2
             printf("CHARGE\n");
 #endif
@@ -223,18 +223,18 @@ bool ip5306_ReadStatus(uint8_t* data)
 
 float batteryVolt(bool init)
 {
-    //ƒoƒbƒeƒŠ“dˆ³Œv‘ª‚·‚é
-    //init  1:‰‰ñ@•½‹Ï’l—p‚ÉƒTƒ“ƒvƒ‹”‰ñ“Ç
-    //      0:’Êí
+    //ãƒãƒƒãƒ†ãƒªé›»åœ§è¨ˆæ¸¬ã™ã‚‹
+    //init  1:åˆå›ã€€å¹³å‡å€¤ç”¨ã«ã‚µãƒ³ãƒ—ãƒ«æ•°å›èª­è¾¼
+    //      0:é€šå¸¸
     
-//•ªˆ³
+//åˆ†åœ§
 #define     VREFP       2.493       //V
 #define     RA          46.9        //kohm
 #define     RB          9.93        //kohm
 //
-#define     SAMPLES     8           //•½‹ÏƒTƒ“ƒvƒ‹” max 16  12bit x 16 
+#define     SAMPLES     8           //å¹³å‡ã‚µãƒ³ãƒ—ãƒ«æ•° max 16  12bit x 16 
     
-    static uint16_t     batVdata[SAMPLES];      //•½‹Ï’lŒvZ—p
+    static uint16_t     batVdata[SAMPLES];      //å¹³å‡å€¤è¨ˆç®—ç”¨
     uint16_t            batVSum;
     float               batV;
     static uint8_t      ringCount = 0;       
@@ -243,7 +243,7 @@ float batteryVolt(bool init)
     //init
     if (init == true)
     {
-        //•½‹Ï—pƒf[ƒ^”z—ñ‚ğ–„‚ß‚é
+        //å¹³å‡ç”¨ãƒ‡ãƒ¼ã‚¿é…åˆ—ã‚’åŸ‹ã‚ã‚‹
         for(i = 0; i < SAMPLES; i++)
         {
             batVdata[i] = batteryAdcGet();  
@@ -274,8 +274,8 @@ float batteryVolt(bool init)
 
 uint16_t batteryAdcGet(void)
 {
-    //ƒoƒbƒeƒŠ[“dˆ³@12ƒrƒbƒgAD•ÏŠ·’l‚ğ“Ç‚Ş
-#define     ADCH_VBAT   ADCHS_CH19  //ƒsƒ“4 ƒ`ƒƒƒ“ƒlƒ‹19 
+    //ãƒãƒƒãƒ†ãƒªãƒ¼é›»åœ§ã€€12ãƒ“ãƒƒãƒˆADå¤‰æ›å€¤ã‚’èª­ã‚€
+#define     ADCH_VBAT   ADCHS_CH19  //ãƒ”ãƒ³4 ãƒãƒ£ãƒ³ãƒãƒ«19 
 
     ADCHS_ChannelConversionStart(ADCH_VBAT);
     while(!ADCHS_ChannelResultIsReady(ADCH_VBAT))
@@ -290,14 +290,14 @@ uint16_t batteryAdcGet(void)
 
 void mainSwOn_callback(EXTERNAL_INT_PIN pin, uintptr_t context)
 {
-    //ƒƒCƒ“ƒXƒCƒbƒ`
+    //ãƒ¡ã‚¤ãƒ³ã‚¹ã‚¤ãƒƒãƒ
     mainSwFlag = 1;
 }
 
 
 void mainSwPush(void)
 {
-    //ƒƒCƒ“ƒXƒCƒbƒ`
+    //ãƒ¡ã‚¤ãƒ³ã‚¹ã‚¤ãƒƒãƒ
     uint8_t     sleep_sw_timer = 0;
     
     if (!mainSwFlag)
@@ -307,24 +307,24 @@ void mainSwPush(void)
     mainSwFlag = 0;
     
     CORETIMER_DelayMs(10);
-    //ƒ`ƒƒƒ^ƒŠƒ“ƒO‘Îô
+    //ãƒãƒ£ã‚¿ãƒªãƒ³ã‚°å¯¾ç­–
     if(MAIN_SW_PUSH())
     {
         printf("mainSW ON\n");
         if (POWERSAVING_NORMAL == sleepStat)
         {
-            //ƒXƒŠ[ƒv’†‚Å‚È‚¢‚Í’·‰Ÿ‚µ”»’è
-            //[“d’†‚Ì’·‰Ÿ‚µ‚Å‚İ‚¹‚©‚¯‚ÌƒXƒŠ[ƒvó‘Ô‚É‚·‚é
+            //ã‚¹ãƒªãƒ¼ãƒ—ä¸­ã§ãªã„æ™‚ã¯é•·æŠ¼ã—åˆ¤å®š
+            //å……é›»ä¸­ã®é•·æŠ¼ã—ã§ã¿ã›ã‹ã‘ã®ã‚¹ãƒªãƒ¼ãƒ—çŠ¶æ…‹ã«ã™ã‚‹
             sleep_sw_timer = 0;
             while(MAIN_SW_PUSH())
             {
-                //’·‰Ÿ‚µ’†
+                //é•·æŠ¼ã—ä¸­
                 CORETIMER_DelayMs(100);
                 printf(".");
                 sleep_sw_timer++;
                 if (sleep_sw_timer > 30)
-                {   //3•b
-                    espSleep();             //PICˆÈŠOƒIƒt‚Ì‹[—ƒXƒŠ[ƒvó‘Ô‚Ö
+                {   //3ç§’
+                    espSleep();             //PICä»¥å¤–ã‚ªãƒ•ã®æ“¬ä¼¼ã‚¹ãƒªãƒ¼ãƒ—çŠ¶æ…‹ã¸
                     CORETIMER_DelayMs(5000);   
                     break;
                 }
@@ -335,7 +335,7 @@ void mainSwPush(void)
         }
         else
         {
-            //ƒXƒŠ[ƒvAƒfƒB[ƒvƒXƒŠ[ƒv’†‚È‚çƒŠƒZƒbƒg‚µÄ‹N“®
+            //ã‚¹ãƒªãƒ¼ãƒ—ã€ãƒ‡ã‚£ãƒ¼ãƒ—ã‚¹ãƒªãƒ¼ãƒ—ä¸­ãªã‚‰ãƒªã‚»ãƒƒãƒˆã—å†èµ·å‹•
             resetRestart();
         }
     }
@@ -346,9 +346,9 @@ void mainSwPush(void)
 
 void espSleep(void)
 {
-    //PIC‚Ì[“dƒ`ƒFƒbƒNˆÈŠO‚ğƒIƒt
+    //PICã®å……é›»ãƒã‚§ãƒƒã‚¯ä»¥å¤–ã‚’ã‚ªãƒ•
     sleepStat = POWERSAVING_SLEEP;
-    BME280_Sleep();                     //BME280ƒXƒŠ[ƒv
+    BME280_Sleep();                     //BME280ã‚¹ãƒªãƒ¼ãƒ—
     printf("BME280 sleep\n");
     //
     videoSync_Off();
@@ -359,11 +359,11 @@ void espSleep(void)
     EVIC_ExternalInterruptDisable(EXTERNAL_INT_3);  //PT1(tamamoni)
     printf("interrupt off\n");
     //
-    ledLightOff(LED_BLUE | LED_YELLOW | LED_PINK);  //³–ÊLEDÁ“”
-    printf("\n---ESP32 SLEEP-----\n");  //[“dŠ®—¹‘Ò‚¿ó‘Ô‚Öß“d
-    //ESP32slave_SleepCommand();          //ESP32ƒXƒŠ[ƒv@(“dŒ¹‚ğØ‚é‚ÆI2CƒoƒX‚É‰e‹¿‚ªo‚é‚½‚ß)
-    ESP_POWER_Clear();                      //ESP32 5V LoadSwitchƒIƒt^^^^^^^^^^^^^^^2026.08.31
-    ANALOG_POWER_Clear();               //Analog 3.3V LDOƒIƒt
+    ledLightOff(LED_BLUE | LED_YELLOW | LED_PINK);  //æ­£é¢LEDæ¶ˆç¯
+    printf("\n---ESP32 SLEEP-----\n");  //å……é›»å®Œäº†å¾…ã¡çŠ¶æ…‹ã¸ç¯€é›»
+    //ESP32slave_SleepCommand();          //ESP32ã‚¹ãƒªãƒ¼ãƒ—ã€€(é›»æºã‚’åˆ‡ã‚‹ã¨I2Cãƒã‚¹ã«å½±éŸ¿ãŒå‡ºã‚‹ãŸã‚)
+    ESP_POWER_Clear();                      //ESP32 5V LoadSwitchã‚ªãƒ•ï¼ï¼ï¼ï¼ï¼ï¼ï¼ï¼ï¼ï¼ï¼ï¼ï¼ï¼ï¼2026.08.31
+    ANALOG_POWER_Clear();               //Analog 3.3V LDOã‚ªãƒ•
     printf("wait to FullCharge \n");
     printf("\n");
 }
@@ -371,14 +371,14 @@ void espSleep(void)
     
 void deepSleep(void)
 {
-    //[“dŠ®—¹‚Ì‚Ù‚Æ‚ñ‚ÇƒIƒtó‘Ô
+    //å……é›»å®Œäº†æ™‚ã®ã»ã¨ã‚“ã©ã‚ªãƒ•çŠ¶æ…‹
     sleepStat = POWERSAVING_DEEPSLEEP;
     LED_BLUE_Clear();
     printf("RTCC Interrupt off\n");
-    RTCC_InterruptDisable(RTCC_INT_ALARM);  //RTCC Š„‚è‚İ’â~
-    i2c1_Write1byteRegister(IP5306_SLAVE_ID, REG_SYS_CTL0, 0x35);//’á•‰‰×©“®ƒIƒt‚Å“dŒ¹ƒIƒt‚Ö
+    RTCC_InterruptDisable(RTCC_INT_ALARM);  //RTCC å‰²ã‚Šè¾¼ã¿åœæ­¢
+    i2c1_Write1byteRegister(IP5306_SLAVE_ID, REG_SYS_CTL0, 0x35);//ä½è² è·è‡ªå‹•ã‚ªãƒ•ã§é›»æºã‚ªãƒ•ã¸
     printf("ESP32 off\n");
-    ESP_POWER_Clear();                      //ESP32 5V LoadSwitchƒIƒt
+    ESP_POWER_Clear();                      //ESP32 5V LoadSwitchã‚ªãƒ•
     printf("---DEEP SLEEP-----\n");
     CORETIMER_DelayMs(500);
     POWER_LowPowerModeEnter(LOW_POWER_SLEEP_MODE);
@@ -394,12 +394,12 @@ void deepSleep(void)
 //--- RESET -----
 void resetRestart(void)
 {
-    ESP_POWER_Clear();          //ESP32 5V LoadSwitchƒIƒt espSleep’†‚Ìê‡A‹N‚«‚È‚¢‚Ì‚Åˆê“x“dŒ¹‚ğØ‚é
+    ESP_POWER_Clear();          //ESP32 5V LoadSwitchã‚ªãƒ• espSleepä¸­ã®å ´åˆã€èµ·ããªã„ã®ã§ä¸€åº¦é›»æºã‚’åˆ‡ã‚‹
     CORETIMER_DelayMs(200);
     printf("\n");
     printf("***** ReSTART! *****\n");
     CORETIMER_DelayMs(500);
-    RCON_SoftwareReset();       //ƒ\ƒtƒgƒEƒGƒAƒŠƒZƒbƒg
+    RCON_SoftwareReset();       //ã‚½ãƒ•ãƒˆã‚¦ã‚¨ã‚¢ãƒªã‚»ãƒƒãƒˆ
     
 }
 

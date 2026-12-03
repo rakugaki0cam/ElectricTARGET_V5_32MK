@@ -1,7 +1,7 @@
 /*
  * log.c
  * 
- * ƒƒOƒf[ƒ^
+ * ãƒ­ã‚°ãƒ‡ãƒ¼ã‚¿
  * 
  *  2022.04.16
  * 
@@ -15,16 +15,16 @@
 
 
 //GLOBAL
-log_fixed_t  log_sensor_data;   //ƒZƒ“ƒT[ƒf[ƒ^
-log_calc_t   log_measure[LOG_MEM];  //ƒƒO‘ª’è’l
-log_result_t log_result[LOG_MEM];   //ƒƒOŒvŽZŒ‹‰Ê
+log_fixed_t  log_sensor_data;   //ã‚»ãƒ³ã‚µãƒ¼ãƒ‡ãƒ¼ã‚¿
+log_calc_t   log_measure[LOG_MEM];  //ãƒ­ã‚°æ¸¬å®šå€¤
+log_result_t log_result[LOG_MEM];   //ãƒ­ã‚°è¨ˆç®—çµæžœ
 
 
 
 void log_title(void)
 {
-    //ƒƒO@ŒÅ’è’l@‘ã“ü
-    //ƒZƒ“ƒT[ˆÊ’uƒf[ƒ^
+    //ãƒ­ã‚°ã€€å›ºå®šå€¤ã€€ä»£å…¥
+    //ã‚»ãƒ³ã‚µãƒ¼ä½ç½®ãƒ‡ãƒ¼ã‚¿
     log_sensor_data.sensor_num = NUM_SENSOR;
     log_sensor_data.sensor_x1 = sensor5Measure[SENSOR1].sensor_x_mm;
     log_sensor_data.sensor_y1 = sensor5Measure[SENSOR1].sensor_y_mm;
@@ -48,9 +48,9 @@ void log_title(void)
 
 void log_data_make(uint16_t shot_count)
 {
-    //ƒƒOƒf[ƒ^ì¬(ˆê”­‚²‚Æ)
+    //ãƒ­ã‚°ãƒ‡ãƒ¼ã‚¿ä½œæˆ(ä¸€ç™ºã”ã¨)
     
-    //‘ª’è’l@•â³’l
+    //æ¸¬å®šå€¤ã€€è£œæ­£å€¤
     log_measure[ringPos].shot_num = shot_count;
     log_measure[ringPos].input_order = 0;
     log_measure[ringPos].delay_time1 = sensor5Measure[SENSOR1].delay_time_usec;
@@ -70,7 +70,7 @@ void log_data_make(uint16_t shot_count)
     log_measure[ringPos].distance5 = sensor5Measure[SENSOR5].distance_mm;
     log_measure[ringPos].v_air = v_air_mps();
 
-    //Œ‹‰Ê (•½‹Ï’l)
+    //çµæžœ (å¹³å‡å€¤)
     log_result[ringPos].shot_num = shot_count;
     log_result[ringPos].impact_pos_x = calcResult.impact_pos_x_mm;
     log_result[ringPos].impact_pos_y = calcResult.impact_pos_y_mm;

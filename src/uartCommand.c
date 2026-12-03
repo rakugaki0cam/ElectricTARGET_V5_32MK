@@ -1,18 +1,18 @@
 /*
  * File:   uartCommand.c
  * 
- * —LüÚ‘±‚Ìƒ^ƒ}ƒ‚ƒj‚©‚ç‚ÌƒRƒ}ƒ“ƒh
- * UARTŒo—R
+ * æœ‰ç·šæ¥ç¶šæ™‚ã®ã‚¿ãƒãƒ¢ãƒ‹ã‹ã‚‰ã®ã‚³ãƒãƒ³ãƒ‰
+ * UARTçµŒç”±
  * 
  * 
  * Revision history: 
- * 2024.03.15   main.c‚æ‚è•ª—£
+ * 2024.03.15   main.cã‚ˆã‚Šåˆ†é›¢
  * 
  */
 #include "header.h"
 #include "uartCommand.h"
 
-//uint32_t    uartBaudrate = 9600;  //RS485ƒ{[ƒŒ[ƒg
+//uint32_t    uartBaudrate = 9600;  //RS485ãƒœãƒ¼ãƒ¬ãƒ¼ãƒˆ
 uint32_t    uartBaudrate = 115200;
 
 void uartCommand_Init(void)
@@ -29,9 +29,9 @@ void uartCommand_Init(void)
 
 void uartComandCheck(void)
 {
-    //ƒL[“ü—Í‚Å•\¦ƒ‚[ƒh‚ğØ‚è‘Ö‚¦
-#define     BUF_NUM     250     //UARTƒf[ƒ^“Çƒoƒbƒtƒ@”
-    uint8_t buf[BUF_NUM];       //UARTƒf[ƒ^“Çƒoƒbƒtƒ@
+    //ã‚­ãƒ¼å…¥åŠ›ã§è¡¨ç¤ºãƒ¢ãƒ¼ãƒ‰ã‚’åˆ‡ã‚Šæ›¿ãˆ
+#define     BUF_NUM     250     //UARTãƒ‡ãƒ¼ã‚¿èª­è¾¼ãƒãƒƒãƒ•ã‚¡æ•°
+    uint8_t buf[BUF_NUM];       //UARTãƒ‡ãƒ¼ã‚¿èª­è¾¼ãƒãƒƒãƒ•ã‚¡
     uint8_t i;
     
     if (!UART1_ReceiverIsReady() || (POWERSAVING_NORMAL != sleepStat))
@@ -39,8 +39,8 @@ void uartComandCheck(void)
         return;
     }
     
-    //ƒVƒŠƒAƒ‹(ƒfƒoƒbƒK[)‚©‚çóM‚ ‚è
-    //ƒ^ƒ}ƒ‚ƒj‚©‚ç‚ÌƒVƒŠƒAƒ‹‚Í”p~
+    //ã‚·ãƒªã‚¢ãƒ«(ãƒ‡ãƒãƒƒã‚¬ãƒ¼)ã‹ã‚‰å—ä¿¡ã‚ã‚Š
+    //ã‚¿ãƒãƒ¢ãƒ‹ã‹ã‚‰ã®ã‚·ãƒªã‚¢ãƒ«ã¯å»ƒæ­¢
     for(i = 0; i < 5; i++)
     {
         buf[i] = 0;
@@ -64,10 +64,10 @@ void uartComandCheck(void)
             //buffer clear
             return;
         }
-        CORETIMER_DelayUs(90);          //óM‘Ò‚¿ 115200bps 1ƒoƒCƒgƒf[ƒ^‚Í–ñ78us
+        CORETIMER_DelayUs(90);          //å—ä¿¡å¾…ã¡ 115200bps 1ãƒã‚¤ãƒˆãƒ‡ãƒ¼ã‚¿ã¯ç´„78us
         if (uartBaudrate != 115200)
         {
-            CORETIMER_DelayUs(1000);    //óM‘Ò‚¿ 9600bps 1ƒoƒCƒgƒf[ƒ^‚Í–ñ938us
+            CORETIMER_DelayUs(1000);    //å—ä¿¡å¾…ã¡ 9600bps 1ãƒã‚¤ãƒˆãƒ‡ãƒ¼ã‚¿ã¯ç´„938us
         }
     }
     
@@ -86,7 +86,7 @@ void uartComandCheck(void)
     
 void debuggerComand(uint8_t* buf)
 {
-    //DEBUGgero—Íƒ‚[ƒh‚ÌØ‚è‘Ö‚¦
+    //DEBUGgerå‡ºåŠ›ãƒ¢ãƒ¼ãƒ‰ã®åˆ‡ã‚Šæ›¿ãˆ
     if (((buf[0] == 'R') | (buf[0] == 'r')) && ((buf[1] + buf[2] + buf[3] + buf[4]) == 0))
     {
         switch(debuggerMode)
@@ -119,7 +119,7 @@ void debuggerComand(uint8_t* buf)
     }
     else if (((buf[0] == 'C') | (buf[0] == 'c')) && ((buf[1] + buf[2] + buf[3] + buf[4]) == 0))
     {
-        //ƒ^[ƒQƒbƒgƒNƒŠƒA
+        //ã‚¿ãƒ¼ã‚²ãƒƒãƒˆã‚¯ãƒªã‚¢
         printf(">target clear\n");
         ESP32slave_ClearCommand();
     }
@@ -131,8 +131,8 @@ void debuggerComand(uint8_t* buf)
 // Tamamoni TARGET Command ------------------------------------------------------------------------------------------
 void tamamoniCommandCheck(uint8_t* tmp_str) 
 {
-    //ƒ^ƒ}ƒ‚ƒj‚©‚ç‚ÌƒRƒ}ƒ“ƒh‚ğŠm”F‚µÀs
-    char command[10] = { 0 };  //9•¶š‚Ü‚Å
+    //ã‚¿ãƒãƒ¢ãƒ‹ã‹ã‚‰ã®ã‚³ãƒãƒ³ãƒ‰ã‚’ç¢ºèªã—å®Ÿè¡Œ
+    char command[10] = { 0 };  //9æ–‡å­—ã¾ã§
     const char clear[] = "CLEAR";
     const char defaultSet[] = "DEFAULT";
     const char offset[] = "OFFSET";
@@ -141,14 +141,14 @@ void tamamoniCommandCheck(uint8_t* tmp_str)
     float val = 0;
     uint8_t   num;
 
-    num = sscanf((char*)tmp_str, "TARGET_%s %f END", command, &val);   //val‚Ì‚Æ‚±‚ë‚Ì”š‚Í–³‚­‚Ä‚à³í‚É“®‚­‚İ‚½‚¢
+    num = sscanf((char*)tmp_str, "TARGET_%s %f END", command, &val);   //valã®ã¨ã“ã‚ã®æ•°å­—ã¯ç„¡ãã¦ã‚‚æ­£å¸¸ã«å‹•ãã¿ãŸã„
     if (num == 0) 
     {
-        //Œ^‚ª‡‚í‚È‚©‚Á‚½‚Æ‚«
+        //å‹ãŒåˆã‚ãªã‹ã£ãŸã¨ã
         printf("'%s' is not command!\n", tmp_str);
         return;
     }                                                                     
-    //ƒRƒ}ƒ“ƒh
+    //ã‚³ãƒãƒ³ãƒ‰
     printf("Detect TamaMoni command(%d) :%s   %f --- ", num, command, val);
     
     if (strcmp(clear, command) == 0) 

@@ -12,7 +12,7 @@
 //Global
 typedef enum 
 {
-    NO_OUTPUT   = 0,            //âΩÇ‡ÉIÉìÇµÇ»Ç¢
+    NO_OUTPUT   = 0,            //‰Ωï„ÇÇ„Ç™„É≥„Åó„Å™„ÅÑ
     LED_BLUE    = 0b00000001,   //P0
     LED_YELLOW  = 0b00000010,   //P1
     LED_PINK    = 0b00000100,   //P2

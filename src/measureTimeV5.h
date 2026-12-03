@@ -1,7 +1,7 @@
 /*
  * measureTimeV5.h
  * 
- * ����ƕ\��
+ * 測定と表示
  * 
  *  2022.04.16 measure.h
  * V5_edition
@@ -16,33 +16,33 @@
 
 
 //sensor number
-#define     NUM_SENSOR      5       //�Z���T�[��
-#define     SENSOR1         0       //�Z���T�Ăєԍ��ƃv���O�������̓Y��
+#define     NUM_SENSOR      5       //センサー数
+#define     SENSOR1         0       //センサ呼び番号とプログラム中の添字
 #define     SENSOR2         1
 #define     SENSOR3         2
 #define     SENSOR4         3
 #define     SENSOR5         4
 
-//sensor mic position     - �Z���T�[�}�C�N��LCD�𔠂Ɉ�̉�
-#define SENSOR_HORIZONTAL_SPACING   69.0        //�Z���T�[����      138.0mm
-#define SENSOR_VERTICAL_SPACING     87.0        //�Z���T�[�c��      174.0mm
-#define SENSOR_CENTER_SPACING       0.0         //�Z���T�[���S����    0.0mm
-//z�����@���̔������͉��r�̗��ʂƂ���B�@���r��t2
-#define SENSOR_DEPTH_OFFSET         (15.0 + 1.0)  //3D�v�����^�Ńu���P�b�g����@�}�C�N�\�ʂ܂�15mm�@
-//#define SENSOR_DEPTH_OFFSET         22.0  //�˂�����_�Ŗ{�̂��Œ�@
-//#define SENSOR_DEPTH_OFFSET         30    //�����胆�j�b�g���_���{�[���Ń}�E���g
-//#define SENSOR_DEPTH_OFFSET         15.5  //�}�C�N���}�g���ɐݒu�̎�
+//sensor mic position     - センサーマイクとLCDを箱に一体化
+#define SENSOR_HORIZONTAL_SPACING   69.0        //センサー横幅      138.0mm
+#define SENSOR_VERTICAL_SPACING     87.0        //センサー縦幅      174.0mm
+#define SENSOR_CENTER_SPACING       0.0         //センサー中心高さ    0.0mm
+//z方向　音の発生源は塩ビ板の裏面とする。　塩ビ板t2
+#define SENSOR_DEPTH_OFFSET         (15.0 + 1.0)  //3Dプリンタでブラケット製作　マイク表面まで15mm　
+//#define SENSOR_DEPTH_OFFSET         22.0  //突っ張り棒で本体を固定　
+//#define SENSOR_DEPTH_OFFSET         30    //箱入りユニットをダンボールでマウント
+//#define SENSOR_DEPTH_OFFSET         15.5  //マイクをマト板側に設置の時
 
 //target sheet
-#define     TARGET_WIDTH_HALF       150//105         //�}�g������1/2
-#define     TARGET_HEIGHT_HALF      210//120         //�}�g�c������1/2
-#define     R_MAX                   260//340         //�قڑΊp��
+#define     TARGET_WIDTH_HALF       150//105         //マト板横幅の1/2
+#define     TARGET_HEIGHT_HALF      210//120         //マト板縦高さの1/2
+#define     R_MAX                   260//340         //ほぼ対角長
 
 
 //GLOBAL
-extern const float      delay_a;        //�Z���T�[�x�ꎞ�Ԃ̌v�Z�W��
+extern const float      delay_a;        //センサー遅れ時間の計算係数
 extern const float      delay_b;
-extern sensor_data_t    sensor5Measure[];  //�Z���T�[�f�[�^�A����l
+extern sensor_data_t    sensor5Measure[];  //センサーデータ、測定値
 
 
 //

@@ -42,8 +42,8 @@
 #define ERROR   1
 
 //DEBUG
-//calculation error -> LED Yellow   //DEBUG ŒvZ‚ÌŒy”÷‚ÈƒGƒ‰[‚Ì‰©FLED‚ğ“_‚¯‚é
-//                                  //      ’v–½“I‚ÈƒGƒ‰[‚Ì‚Íƒsƒ“ƒNLED‚ğ“_‚¯‚é
+//calculation error -> LED Yellow   //DEBUG è¨ˆç®—æ™‚ã®è»½å¾®ãªã‚¨ãƒ©ãƒ¼ã®æ™‚é»„è‰²LEDã‚’ç‚¹ã‘ã‚‹
+//                                  //      è‡´å‘½çš„ãªã‚¨ãƒ©ãƒ¼ã®æ™‚ã¯ãƒ”ãƒ³ã‚¯LEDã‚’ç‚¹ã‘ã‚‹
 #define DEBUG_LED
 #ifdef  DEBUG_LED
     #define LED_CAUTION     LED_YELLOW
@@ -55,16 +55,16 @@
 #endif
 
 
-//’…’eƒ^ƒCƒ~ƒ“ƒO‚ÌƒtƒH[ƒ‹ƒGƒbƒW‚ğESP32‚Æƒ^ƒ}ƒ‚ƒj‚É‘—‚é
-#define     impact_PT4_On()     PT4_Clear()     //’…’eƒZƒ“ƒTM†o—Í
-#define     impact_PT4_Off()    PT4_Set()       //’…’eƒZƒ“ƒTM†ƒNƒŠƒA
+//ç€å¼¾ã‚¿ã‚¤ãƒŸãƒ³ã‚°ã®ãƒ•ã‚©ãƒ¼ãƒ«ã‚¨ãƒƒã‚¸ã‚’ESP32ã¨ã‚¿ãƒãƒ¢ãƒ‹ã«é€ã‚‹
+#define     impact_PT4_On()     PT4_Clear()     //ç€å¼¾ã‚»ãƒ³ã‚µä¿¡å·å‡ºåŠ›
+#define     impact_PT4_Off()    PT4_Set()       //ç€å¼¾ã‚»ãƒ³ã‚µä¿¡å·ã‚¯ãƒªã‚¢
 
 
 
 //Global
-extern uint8_t      sensorCnt;          //ƒZƒ“ƒT“ü—Í‡”Ô‚ÌƒJƒEƒ“ƒg
-extern uint16_t     ringPos;            //ƒƒOƒf[ƒ^ƒ|ƒCƒ“ƒ^
-extern float        targetY0Offset;     //ƒ^[ƒQƒbƒgYƒIƒtƒZƒbƒg
+extern uint8_t      sensorCnt;          //ã‚»ãƒ³ã‚µå…¥åŠ›é †ç•ªã®ã‚«ã‚¦ãƒ³ãƒˆ
+extern uint16_t     ringPos;            //ãƒ­ã‚°ãƒ‡ãƒ¼ã‚¿ãƒã‚¤ãƒ³ã‚¿
+extern float        targetY0Offset;     //ã‚¿ãƒ¼ã‚²ãƒƒãƒˆYã‚ªãƒ•ã‚»ãƒƒãƒˆ
 
 typedef enum 
 {
@@ -72,20 +72,20 @@ typedef enum
     WIRELESS_WIFI,
     UNKNOWN,
 } pt1con_sor_t;
-extern volatile pt1con_sor_t pt1ConnectIs;         //PT1..0:—LüÚ‘±, 1:–³üÚ‘±
+extern volatile pt1con_sor_t pt1ConnectIs;         //PT1..0:æœ‰ç·šæ¥ç¶š, 1:ç„¡ç·šæ¥ç¶š
 
-extern debugger_mode_sour_t    debuggerMode;    //DEBUGger•\¦ƒ‚[ƒh
+extern debugger_mode_sour_t    debuggerMode;    //DEBUGgerè¡¨ç¤ºãƒ¢ãƒ¼ãƒ‰
 
 
 //DEBUGger printf
-//ŒvZ‰ß’ö‚ÌƒfƒoƒbƒO•\¦
-#define DEBUG_MEAS_no       //ƒfƒoƒbƒOprintf•\¦(ƒGƒ‰[Œn)   
-#define DEBUG_APO_no        //À•WŒŸZ‚ÌƒfƒoƒbƒOprintf•\¦(ŒŸZ—p)
-#define DEBUG_APO2_no       //À•WŒŸZ‚ÌƒfƒoƒbƒOprintf•\¦(ƒGƒ‰[Œn)
-//ESP32ƒXƒŒ[ƒu‚Ö‚Ì‘—MŠÖ˜AƒfƒoƒbƒO•\¦
-#define DEBUG_ESP_SLAVE_0_no    //Debug—pprintf(ƒGƒ‰[ŠÖ˜A)
-#define DEBUG_ESP_SLAVE_2_no    //Debug—pprintf(ƒoƒbƒeƒŠ“dˆ³)
-#define DEBUG_ESP_SLAVE_3_no    //Debug—pprintf(‘—Mƒf[ƒ^)
+//è¨ˆç®—éç¨‹ã®ãƒ‡ãƒãƒƒã‚°è¡¨ç¤º
+#define DEBUG_MEAS_no       //ãƒ‡ãƒãƒƒã‚°printfè¡¨ç¤º(ã‚¨ãƒ©ãƒ¼ç³»)   
+#define DEBUG_APO_no        //åº§æ¨™æ¤œç®—æ™‚ã®ãƒ‡ãƒãƒƒã‚°printfè¡¨ç¤º(æ¤œç®—ç”¨)
+#define DEBUG_APO2_no       //åº§æ¨™æ¤œç®—æ™‚ã®ãƒ‡ãƒãƒƒã‚°printfè¡¨ç¤º(ã‚¨ãƒ©ãƒ¼ç³»)
+//ESP32ã‚¹ãƒ¬ãƒ¼ãƒ–ã¸ã®é€ä¿¡é–¢é€£ãƒ‡ãƒãƒƒã‚°è¡¨ç¤º
+#define DEBUG_ESP_SLAVE_0_no    //Debugç”¨printf(ã‚¨ãƒ©ãƒ¼é–¢é€£)
+#define DEBUG_ESP_SLAVE_2_no    //Debugç”¨printf(ãƒãƒƒãƒ†ãƒªé›»åœ§)
+#define DEBUG_ESP_SLAVE_3_no    //Debugç”¨printf(é€ä¿¡ãƒ‡ãƒ¼ã‚¿)
 
 
 //callback

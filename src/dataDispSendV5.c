@@ -1,11 +1,11 @@
 /*
  * dataDispSendV5.c
  * 
- * ‘ª’è’l‚ğ•\¦AESP ƒ^ƒ}ƒ‚ƒj—Lü@‘—M
+ * æ¸¬å®šå€¤ã‚’è¡¨ç¤ºã€ESP ã‚¿ãƒãƒ¢ãƒ‹æœ‰ç·šã€€é€ä¿¡
  * 
- * measure_V5.c‚æ‚è•ª—£
+ * measure_V5.cã‚ˆã‚Šåˆ†é›¢
  *  2024.1.8
- *  2024.01.21  ƒtƒ‹ƒfƒoƒbƒOƒ‚[ƒh..ŒvZŒo‰ß‚ğ’Ç‰Á
+ *  2024.01.21  ãƒ•ãƒ«ãƒ‡ãƒãƒƒã‚°ãƒ¢ãƒ¼ãƒ‰..è¨ˆç®—çµŒéã‚’è¿½åŠ 
  * 
  *  
  */
@@ -17,17 +17,17 @@
 
 void serialPrintResult(uint16_t shotCount, uint8_t meaStat, uint8_t mode)
 { 
-    //‘ª’èŒ‹‰ÊAŒvZŒ‹‰Ê‚Ì•\¦
+    //æ¸¬å®šçµæœã€è¨ˆç®—çµæœã®è¡¨ç¤º
 
-    dataSendToESP32();  //’…’e•\¦‚ğ‘‚­‚·‚é
+    dataSendToESP32();  //ç€å¼¾è¡¨ç¤ºã‚’æ—©ãã™ã‚‹
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-    CORETIMER_DelayMs(300);///////////////////////////////////////////////////‹ê‚µ•´‚ê‚ÌƒfƒBƒŒƒC!!!!!!‚±‚ê‚ª‚È‚¢‚ÆESP‚ª‚¤‚Ü‚­ƒf[ƒ^‚ğó‚¯æ‚ê‚È‚¢‚æ‚¤//////////////////////
+    CORETIMER_DelayMs(300);///////////////////////////////////////////////////è‹¦ã—ç´›ã‚Œã®ãƒ‡ã‚£ãƒ¬ã‚¤!!!!!!ã“ã‚ŒãŒãªã„ã¨ESPãŒã†ã¾ããƒ‡ãƒ¼ã‚¿ã‚’å—ã‘å–ã‚Œãªã„ã‚ˆã†//////////////////////
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
-    //CORETIMER_DelayMs(100); //RS485‚Ö‘—M‚Ì‘O‚ÉŠÔ‚ğŠJ‚¯‚éBƒ^ƒ}ƒ‚ƒj‚©‚çƒfƒoƒbƒK‚Öprintf‚µ‚Ä‚¢‚é‚©‚à‚µ‚ê‚È‚¢‚½‚ß
+    //CORETIMER_DelayMs(100); //RS485ã¸é€ä¿¡ã®å‰ã«é–“ã‚’é–‹ã‘ã‚‹ã€‚ã‚¿ãƒãƒ¢ãƒ‹ã‹ã‚‰ãƒ‡ãƒãƒƒã‚¬ã¸printfã—ã¦ã„ã‚‹ã‹ã‚‚ã—ã‚Œãªã„ãŸã‚
     //dataSendToTAMAMONI();   //LAN
     
-    //CORETIMER_DelayMs(30);  //ƒf[ƒ^‘—M‚ÌŠÔ‚ğ‚Â‚­‚é
+    //CORETIMER_DelayMs(30);  //ãƒ‡ãƒ¼ã‚¿é€ä¿¡ã®é–“ã‚’ã¤ãã‚‹
     switch(mode)
     {
         case NONE:
@@ -54,9 +54,9 @@ void serialPrintResult(uint16_t shotCount, uint8_t meaStat, uint8_t mode)
 /*
 void dataSendToTAMAMONI(void)
 {
-    //ƒ^ƒ}ƒ‚ƒj‚ÖÀ•Wƒf[ƒ^‘¼‚ğ—Lü‘—M
-    //ƒIƒtƒZƒbƒg‚ğ‰ÁZ‚µ‚È‚¢‚Æ‚¢‚¯‚È‚¢////////////////////////////////////////////ƒIƒtƒZƒbƒg’l‚ğPIC‘¤‚É‚½‚¹‚È‚¢‚ÆiESP‚Æ‚ÌƒRƒ}ƒ“ƒh’ÊM‚Ì’†‚Åæ“¾‚³‚¹‚Ä‚Í‚Ç‚¤‚©Hj
-    //—LüÚ‘±‚Íƒ^ƒ}ƒ‚ƒj‘¤‚ªóM‚µ‚½‚ÉƒIƒtƒZƒbƒg‚ğ‰Á‚¦‚Ä‚¢‚éB/////////////(–³ü‚Ì‚Æ‚Ìƒf[ƒ^‚Ì®‡«‚ª‚È‚¢‚Ì‚Í‚¿‚å‚Á‚Æ–â‘è)
+    //ã‚¿ãƒãƒ¢ãƒ‹ã¸åº§æ¨™ãƒ‡ãƒ¼ã‚¿ä»–ã‚’æœ‰ç·šé€ä¿¡
+    //ã‚ªãƒ•ã‚»ãƒƒãƒˆã‚’åŠ ç®—ã—ãªã„ã¨ã„ã‘ãªã„////////////////////////////////////////////ã‚ªãƒ•ã‚»ãƒƒãƒˆå€¤ã‚’PICå´ã«æŒãŸã›ãªã„ã¨ï¼ˆESPã¨ã®ã‚³ãƒãƒ³ãƒ‰é€šä¿¡ã®ä¸­ã§å–å¾—ã•ã›ã¦ã¯ã©ã†ã‹ï¼Ÿï¼‰
+    //æœ‰ç·šæ¥ç¶šæ™‚ã¯ã‚¿ãƒãƒ¢ãƒ‹å´ãŒå—ä¿¡ã—ãŸæ™‚ã«ã‚ªãƒ•ã‚»ãƒƒãƒˆã‚’åŠ ãˆã¦ã„ã‚‹ã€‚/////////////(ç„¡ç·šã®æ™‚ã¨ã®ãƒ‡ãƒ¼ã‚¿ã®æ•´åˆæ€§ãŒãªã„ã®ã¯ã¡ã‚‡ã£ã¨å•é¡Œ)
     printf("\n[TARGET#2->]\n");//////////////////
     printf("BINX0Y0dT %8.3f %8.3f %8.4f END ,", calcResult.impact_pos_x_mm, calcResult.impact_pos_y_mm, calcResult.delay_time0_msec);
 }
@@ -65,17 +65,17 @@ void dataSendToTAMAMONI(void)
 
 void dataSendToESP32(void)
 {
-    //target LCD(ESP32)‚ÖÀ•Wƒf[ƒ^‘¼‚ğI2C‚Å‘—M
-    //ESP32‚Í‚±‚Ìi2cƒf[ƒ^‚ğó‚¯‚Æ‚èAƒ^[ƒQƒbƒg•\¦‚Æƒf[ƒ^•ÏŠ·‚µ‚Äƒ^ƒ}ƒ‚ƒj‚ÖWiFi‘—M(ESP-NOW)‚ğ‚·‚éB
+    //target LCD(ESP32)ã¸åº§æ¨™ãƒ‡ãƒ¼ã‚¿ä»–ã‚’I2Cã§é€ä¿¡
+    //ESP32ã¯ã“ã®i2cãƒ‡ãƒ¼ã‚¿ã‚’å—ã‘ã¨ã‚Šã€ã‚¿ãƒ¼ã‚²ãƒƒãƒˆè¡¨ç¤ºã¨ãƒ‡ãƒ¼ã‚¿å¤‰æ›ã—ã¦ã‚¿ãƒãƒ¢ãƒ‹ã¸WiFié€ä¿¡(ESP-NOW)ã‚’ã™ã‚‹ã€‚
     
-    //float 4ƒoƒCƒg•Ï”‚ğ1ƒoƒCƒg‚²‚Æ‚Ì”z—ñ‚É‚ ‚Ä‚Í‚ß‚Ä‘—‚é = ƒ|ƒCƒ“ƒ^“n‚µ
-#define FLOAT_BYTES 4   //float‚Í4ƒoƒCƒg  
+    //float 4ãƒã‚¤ãƒˆå¤‰æ•°ã‚’1ãƒã‚¤ãƒˆã”ã¨ã®é…åˆ—ã«ã‚ã¦ã¯ã‚ã¦é€ã‚‹ = ãƒã‚¤ãƒ³ã‚¿æ¸¡ã—
+#define FLOAT_BYTES 4   //floatã¯4ãƒã‚¤ãƒˆ  
     float   tmp[3];
 
     tmp[0] = calcResult.impact_pos_x_mm;
     tmp[1] = calcResult.impact_pos_y_mm;
     tmp[2] = calcResult.delay_time0_msec;
-    ESP32slave_SendImpactData((uint8_t*)tmp, 3 * FLOAT_BYTES);   //1ƒoƒCƒg‚²‚Æ‚Ìƒf[ƒ^‚Æ‚µ‚Ä‘—‚é‚½‚ß‚É(uint8_t*)‚ÅƒLƒƒƒXƒg‚·‚éB
+    ESP32slave_SendImpactData((uint8_t*)tmp, 3 * FLOAT_BYTES);   //1ãƒã‚¤ãƒˆã”ã¨ã®ãƒ‡ãƒ¼ã‚¿ã¨ã—ã¦é€ã‚‹ãŸã‚ã«(uint8_t*)ã§ã‚­ãƒ£ã‚¹ãƒˆã™ã‚‹ã€‚
 }
 
 
@@ -84,8 +84,8 @@ void dataSendToESP32(void)
 
 void printSingleLine(uint16_t shotCount, meas_stat_sor_t measStat)
 {
-//void single_line(uint16_t shot_count, meas_stat_sor_t meas_stat){ /////////////////‚È‚º‚©‚±‚±‚Åmeas_stat_sor_t‚ª“Í‚¢‚Ä‚¢‚È‚¢????
-    //À•W‚Ì‚İ@1s•\¦
+//void single_line(uint16_t shot_count, meas_stat_sor_t meas_stat){ /////////////////ãªãœã‹ã“ã“ã§meas_stat_sor_tãŒå±Šã„ã¦ã„ãªã„????
+    //åº§æ¨™ã®ã¿ã€€1è¡Œè¡¨ç¤º
     calc_stat_sor_t      calc_stat;
 
     if (MEASURE_STATUS_OK != measStat)
@@ -93,7 +93,7 @@ void printSingleLine(uint16_t shotCount, meas_stat_sor_t measStat)
         printf("%02d:measurement error\n", shotCount);
         return;
     }
-    calc_stat = calcResult.status;     //•½‹Ï’l‚Ìó‘Ô
+    calc_stat = calcResult.status;     //å¹³å‡å€¤ã®çŠ¶æ…‹
     if (CALC_STATUS_AVERAGE_ERR != calc_stat)
     {
         printf("%02d:%6.1fx %6.1fy\n", shotCount, calcResult.impact_pos_x_mm, calcResult.impact_pos_y_mm);
@@ -107,7 +107,7 @@ void printSingleLine(uint16_t shotCount, meas_stat_sor_t measStat)
 
 void printMeasCalc(uint16_t shotCount, meas_stat_sor_t measStat)
 {
-    //ƒfƒoƒbƒO—pƒtƒ‹•\¦
+    //ãƒ‡ãƒãƒƒã‚°ç”¨ãƒ•ãƒ«è¡¨ç¤º
     sensor_stat_sor_t   sens_stat;
     calc_stat_sor_t     calc_stat;
     uint8_t             i, n;
@@ -115,27 +115,27 @@ void printMeasCalc(uint16_t shotCount, meas_stat_sor_t measStat)
     printf("> shot%03d ***%5.1fdegC\n", shotCount, air_temp_degree_c);
     
 #ifndef  SENSOR_DATA_DEBUG_TIMER_VALUE
-    //“ü—Í‡ƒ^ƒCƒ}[ƒJƒEƒ“ƒg•\¦ 
+    //å…¥åŠ›é †ã‚¿ã‚¤ãƒãƒ¼ã‚«ã‚¦ãƒ³ãƒˆè¡¨ç¤º 
     for (i = 0; i < NUM_SENSOR; i++)
     {
         for (n = 0; n < NUM_SENSOR; n++)
         {
             if (sensor5Measure[n].input_order == i)
             {
-            //“ü—Í‡”Ô†‚ªˆê’v‚·‚é‚Ü‚Å‘—‚é
+            //å…¥åŠ›é †ç•ªå·ãŒä¸€è‡´ã™ã‚‹ã¾ã§é€ã‚‹
                 break;
             }
         }
-        printf("t%1d %08x (", i + 1, sensor5Measure[n].timer_cnt);  //“ü—Í‡ƒ^ƒCƒ}’l 
+        printf("t%1d %08x (", i + 1, sensor5Measure[n].timer_cnt);  //å…¥åŠ›é †ã‚¿ã‚¤ãƒå€¤ 
 
         if (n == NUM_SENSOR)
         {
-            printf("--)\n");    //“ü—Í‚È‚µ
+            printf("--)\n");    //å…¥åŠ›ãªã—
 
         }
         else 
         {
-            printf("s%1d)\n", n + 1);  //ƒZƒ“ƒT#
+            printf("s%1d)\n", n + 1);  //ã‚»ãƒ³ã‚µ#
         }
     }
 #endif         
@@ -148,7 +148,7 @@ void printMeasCalc(uint16_t shotCount, meas_stat_sor_t measStat)
         }
         else
         {
-            //ŒŸo‚µ‚Ä‚¢‚È‚¢
+            //æ¤œå‡ºã—ã¦ã„ãªã„æ™‚
             printf("s%1d  ---.--us\n", i + 1);
         }
     }
@@ -158,7 +158,7 @@ void printMeasCalc(uint16_t shotCount, meas_stat_sor_t measStat)
         return;
     }
     
-    //ƒpƒ^[ƒ“–ˆ‚ÌŒvZŒ‹‰Ê‚Æ•½‹Ï
+    //ãƒ‘ã‚¿ãƒ¼ãƒ³æ¯ã®è¨ˆç®—çµæœã¨å¹³å‡
     printf("   x0     y0     r0 \n");
     for (i = 0; i < NUM_CAL; i++)
     {
@@ -194,7 +194,7 @@ void printMeasCalc(uint16_t shotCount, meas_stat_sor_t measStat)
         }
 
     }
-    calc_stat = calcResult.status;     //•½‹Ï’l‚Ìó‘Ô
+    calc_stat = calcResult.status;     //å¹³å‡å€¤ã®çŠ¶æ…‹
     if (CALC_STATUS_AVERAGE_ERR != calc_stat)
     {
         printf("----- result ----\n");
@@ -212,11 +212,11 @@ void printMeasCalc(uint16_t shotCount, meas_stat_sor_t measStat)
 
 void printFullDebug(uint16_t shotCount, meas_stat_sor_t measStat)
 {
-    //ƒfƒoƒbƒO—pƒtƒ‹•\¦
+    //ãƒ‡ãƒãƒƒã‚°ç”¨ãƒ•ãƒ«è¡¨ç¤º
     
     uint8_t             i;
-    uint8_t             selGroup = 0;   //‚Î‚ç‚Â‚«‚ªÅ¬‚ÌƒOƒ‹[ƒv‚Ì”Ô†
-    float               stdDev = 0;     //•W€•Î·
+    uint8_t             selGroup = 0;   //ã°ã‚‰ã¤ããŒæœ€å°ã®ã‚°ãƒ«ãƒ¼ãƒ—ã®ç•ªå·
+    float               stdDev = 0;     //æ¨™æº–åå·®
     
     printf("\n");
     printf("--- SHOT #%d   temp %5.1fdegC ------------------------------------------------------------------------------------------------------------------\n", shotCount, air_temp_degree_c);
@@ -233,7 +233,7 @@ void printFullDebug(uint16_t shotCount, meas_stat_sor_t measStat)
         }
         else
         {
-            //ŒŸo‚µ‚Ä‚¢‚È‚¢
+            //æ¤œå‡ºã—ã¦ã„ãªã„æ™‚
             printf("----.--us  ---.--mm  ");
         }
         printf("err:%2d\n", sensor5Measure[i].status);
@@ -271,11 +271,11 @@ void printFullDebug(uint16_t shotCount, meas_stat_sor_t measStat)
 
 void    printDataCSVtitle(void)
 {
-    //•\ŒvZ—p‚ÌCSV@ƒ^ƒCƒgƒ‹•”
+    //è¡¨è¨ˆç®—ç”¨ã®CSVã€€ã‚¿ã‚¤ãƒˆãƒ«éƒ¨
     uint8_t i;
     
-    //1s–Ú
-    printf("                                         ,");   //ƒ^ƒ}ƒ‚ƒjƒf[ƒ^’·•ª
+    //1è¡Œç›®
+    printf("                                         ,");   //ã‚¿ãƒãƒ¢ãƒ‹ãƒ‡ãƒ¼ã‚¿é•·åˆ†
     printf("shot#,x ave  ,y ave  ,r ave  ,status");
     for (i = 1; i <= NUM_CAL; i++){
         printf(",x p%1d  ,y p%1d  ,r p%1d  ", i, i, i);
@@ -285,8 +285,8 @@ void    printDataCSVtitle(void)
         printf(",dt sen%1d,sen%1d_d ,sen%1d_r", i, i, i);
     }
     printf(",temp\n");
-    //2s–Ú
-    printf("                                         ,");   //ƒ^ƒ}ƒ‚ƒjƒf[ƒ^’·•ª
+    //2è¡Œç›®
+    printf("                                         ,");   //ã‚¿ãƒãƒ¢ãƒ‹ãƒ‡ãƒ¼ã‚¿é•·åˆ†
     printf("     ,mm     ,mm     ,mm     ,      ");
     for (i = 1; i <= NUM_CAL; i++)
     {
@@ -302,15 +302,15 @@ void    printDataCSVtitle(void)
 
 void    printDataCSV(uint16_t shotCount)
 {
-    //•\ŒvZ—p‚ÌCSVƒf[ƒ^@ƒRƒ“ƒ}‹æØ‚è
+    //è¡¨è¨ˆç®—ç”¨ã®CSVãƒ‡ãƒ¼ã‚¿ã€€ã‚³ãƒ³ãƒåŒºåˆ‡ã‚Š
     uint8_t i;
     uint8_t stat;
     
-    //”Ô†
+    //ç•ªå·
     printf("  %03d", shotCount);
-    //Œ‹‰Êx,y,r
+    //çµæœx,y,r
     printf(",%7.2f,%7.2f,%7.2f", calcResult.impact_pos_x_mm, calcResult.impact_pos_y_mm, calcResult.radius0_mm);
-    //ƒXƒe[ƒ^ƒX
+    //ã‚¹ãƒ†ãƒ¼ã‚¿ã‚¹
     stat = calcResult.status;
      if (CALC_STATUS_OK == stat)
      {
@@ -321,17 +321,17 @@ void    printDataCSV(uint16_t shotCount)
         printf(",error ");
     }
     
-    //4ƒpƒ^[ƒ“–ˆx,y,r
+    //4ãƒ‘ã‚¿ãƒ¼ãƒ³æ¯x,y,r
     for (i = 0; i < NUM_CAL; i++)
     {
         printf(",%6.1f,%6.1f,%6.1f", calcValue[i].impact_pos_x_mm, calcValue[i].impact_pos_y_mm, calcValue[i].radius0_mm);
     }
-    //ƒZƒ“ƒT[‡@t,dt,dr
+    //ã‚»ãƒ³ã‚µãƒ¼é †ã€€t,dt,dr
     for (i = 0; i < NUM_SENSOR; i++)
     {
         printf(",%7.2f,%7.2f,%6.1f", sensor5Measure[i].delay_time_usec, sensor5Measure[i].comp_delay_usec, sensor5Measure[i].distance_mm);
     }
-    //‰·“x
+    //æ¸©åº¦
     printf(",%5.1f", air_temp_degree_c);
     
     printf("\n");

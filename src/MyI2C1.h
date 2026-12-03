@@ -27,7 +27,7 @@ bool    i2c1_Read1byteRegister(uint8_t, uint8_t,uint8_t*);
 bool    i2c1_ReadDataBlock(uint8_t, uint8_t, uint8_t*, uint8_t);
 
 //PCF8574
-//ƒŒƒWƒXƒ^‚Íˆê‚Â‚Ì‚İ‚È‚Ì‚ÅƒŒƒWƒXƒ^ƒAƒhƒŒƒX‚ª‚È‚¢
+//ãƒ¬ã‚¸ã‚¹ã‚¿ã¯ä¸€ã¤ã®ã¿ãªã®ã§ãƒ¬ã‚¸ã‚¹ã‚¿ã‚¢ãƒ‰ãƒ¬ã‚¹ãŒãªã„
 bool    i2c1_WriteRegister(uint8_t, uint8_t);
 bool    i2c1_ReadRegister(uint8_t, uint8_t*);
 

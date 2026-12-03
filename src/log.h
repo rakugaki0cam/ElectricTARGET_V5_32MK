@@ -1,7 +1,7 @@
 /*
  * log.h
  * 
- * ƒƒO
+ * ãƒ­ã‚°
  * 
  *  2022.04.16
  * 
@@ -20,13 +20,13 @@
 //#include <stddef.h>
 
 
-#define LOG_MEM 200             //ƒƒOƒƒ‚ƒŠŠm•Û
+#define LOG_MEM 200             //ãƒ­ã‚°ãƒ¡ãƒ¢ãƒªç¢ºä¿
 
-//ŒÅ’è’l
+//å›ºå®šå€¤
 typedef struct 
 {
-    uint8_t     sensor_num;      //ƒZƒ“ƒT” = 5
-    float       sensor_x1;       //ƒZƒ“ƒTÀ•W
+    uint8_t     sensor_num;      //ã‚»ãƒ³ã‚µæ•° = 5
+    float       sensor_x1;       //ã‚»ãƒ³ã‚µåº§æ¨™
     float       sensor_y1;
     float       sensor_z1;
     float       sensor_x2;
@@ -45,44 +45,44 @@ typedef struct
     float       sensor_delay_b;
 } log_fixed_t;
 
-//‘ª’è&•â³
+//æ¸¬å®š&è£œæ­£
 typedef struct 
 {
-    uint8_t     shot_num;           //‹Ê”Ô†
-    uint8_t     input_order;        //ƒZƒ“ƒTƒf[ƒ^“ü—Í‡˜     
-    float       delay_time1;        //“’BŠÔ·‘ª’è’l
+    uint8_t     shot_num;           //ç‰ç•ªå·
+    uint8_t     input_order;        //ã‚»ãƒ³ã‚µãƒ‡ãƒ¼ã‚¿å…¥åŠ›é †åº     
+    float       delay_time1;        //åˆ°é”æ™‚é–“å·®æ¸¬å®šå€¤
     float       delay_time2;
     float       delay_time3;
     float       delay_time4;
     float       delay_time5;
-    float       sensor_delay1;      //ƒZƒ“ƒTƒIƒ“’x‚ê•â³
+    float       sensor_delay1;      //ã‚»ãƒ³ã‚µã‚ªãƒ³é…ã‚Œè£œæ­£
     float       sensor_delay2;
     float       sensor_delay3;
     float       sensor_delay4;
     float       sensor_delay5;
-    float       distance1;          //‹——£·
+    float       distance1;          //è·é›¢å·®
     float       distance2;
     float       distance3;
     float       distance4; 
     float       distance5; 
-    float       v_air;              //‰¹‘¬
+    float       v_air;              //éŸ³é€Ÿ
 } log_calc_t;
 
-//Œ‹‰Ê
+//çµæœ
 typedef struct 
 {
-    uint8_t     shot_num;       //‹Ê”Ô†
-    float       impact_pos_x;   //’…’eÀ•W
+    uint8_t     shot_num;       //ç‰ç•ªå·
+    float       impact_pos_x;   //ç€å¼¾åº§æ¨™
     float       impact_pos_y;
-    float       radius0;        //’…’e“_‚©‚çÅ‰‚ÌƒZƒ“ƒT‚Ü‚Å‚Ì‹——£
-    float       temp;           //‰·“x
+    float       radius0;        //ç€å¼¾ç‚¹ã‹ã‚‰æœ€åˆã®ã‚»ãƒ³ã‚µã¾ã§ã®è·é›¢
+    float       temp;           //æ¸©åº¦
 } log_result_t;
 
 
 //GLOBAL
-extern log_fixed_t  log_sensor[];   //ƒZƒ“ƒT[ƒf[ƒ^
-extern log_calc_t   log_measure[];  //ƒƒO‘ª’è’l
-extern log_result_t log_result[];   //ƒƒOŒvZŒ‹‰Ê
+extern log_fixed_t  log_sensor[];   //ã‚»ãƒ³ã‚µãƒ¼ãƒ‡ãƒ¼ã‚¿
+extern log_calc_t   log_measure[];  //ãƒ­ã‚°æ¸¬å®šå€¤
+extern log_result_t log_result[];   //ãƒ­ã‚°è¨ˆç®—çµæœ
 
 
 
